@@ -162577,5 +162577,50 @@
    "nakasu-gates_02_地下1階トイレのおむつ替えシート.jpg",
    "nakasu-gates_03_フロアガイド.jpg"
   ]
+ },
+ {
+  "id": "hakutora-nakasugates",
+  "name": "博多辛麺 狛虎(はくとら) 中洲ゲイツ店",
+  "area": "中洲(gate's 地下1階)",
+  "city": "福岡市博多区",
+  "pref": "福岡県",
+  "genre": "辛麺",
+  "lat": 33.593636,
+  "lng": 130.406019,
+  "address": "福岡県福岡市博多区中洲3-7-24 gate's 地下1階",
+  "visited": "2026-11-30",
+  "with": "solo",
+  "kids": {
+   "stroller": null,
+   "diaper": null,
+   "tatami": false,
+   "kidsChair": false,
+   "serveMin": null,
+   "noise": null,
+   "kidsMenu": null
+  },
+  "verdict": "2026-11-30訪問(1人)。辛麺の店で、辛さを抑えた(辛くない)ものも選べる。⚠子供椅子なし。⚠席はテーブル1つと、あとはカウンター席。⚠食券機・セルフスタイルの店で、子連れ向けのつくりではない(現地確認)。替え玉 ちぢれ麺200円・韓国麺250円(店内掲示)。おむつ替えシートは同じビル(gate's)の地下1階のトイレにある。",
+  "video": {
+   "youtube": null,
+   "tiktok": null,
+   "instagram": null
+  },
+  "thumb": "hakutora-nakasugates.jpg",
+  "wish": false,
+  "in": "nakasu-gates",
+  "points": [
+   "辛くないものも選べる",
+   "替え玉あり(ちぢれ麺200円・韓国麺250円)",
+   "⚠ 子供椅子なし",
+   "⚠ テーブル1つ・ほかはカウンター席",
+   "⚠ 食券機・セルフスタイルで子連れ向けのつくりではない"
+  ],
+  "memo": "中洲のゲイツ地下1階の辛麺の店。辛くないものも選べるが、子供椅子なし・テーブル1つでほかはカウンター、セルフスタイルで子連れ向けのつくりではない(2026-11-30訪問)。大人の一人飯向き。",
+  "added": "2026-11-30",
+  "photos": [
+   "hakutora-nakasugates_01_外観.jpg",
+   "hakutora-nakasugates_02_辛麺.jpg"
+  ],
+  "tabelog": "https://tabelog.com/fukuoka/A4001/A400102/40071576/"
  }
 ]

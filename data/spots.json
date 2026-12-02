@@ -162725,5 +162725,52 @@
    "hakutora-nakasugates_02_辛麺.jpg"
   ],
   "tabelog": "https://tabelog.com/fukuoka/A4001/A400102/40071576/"
+ },
+ {
+  "id": "ekimachi1-meinohama",
+  "name": "えきマチ1丁目姪浜",
+  "area": "姪浜",
+  "city": "福岡市西区",
+  "pref": "福岡県",
+  "genre": "ショッピングセンター(駅ビル)",
+  "lat": 33.583846,
+  "lng": 130.32635,
+  "address": "福岡県福岡市西区姪の浜4-8-2",
+  "visited": "2026-12-02",
+  "with": "family",
+  "kids": {
+   "stroller": null,
+   "diaper": true,
+   "tatami": false,
+   "kidsChair": null,
+   "serveMin": null,
+   "noise": null
+  },
+  "video": {
+   "youtube": null,
+   "tiktok": null,
+   "instagram": null
+  },
+  "thumb": "ekimachi1-meinohama.jpg",
+  "wish": false,
+  "category": "play",
+  "verdict": "2026-12-02訪問。JR・地下鉄 姪浜駅の駅ビル。⭐1F西側(駐車場・駐輪場への出入口そば)のトイレに、おむつ替えコーナー・こどもトイレ(子供用の個室と小便器・低い手洗い)・多目的トイレ(大きなベッドあり)がある。⚠おむつ替えコーナーは男女の入口が分かれた先、女性トイレへ向かう通路の途中にあり、男性は入りづらい位置。トイレ案内に授乳のマークあり(部屋は未確認)。1Fにミスタードーナツ・ゼッテリア・カプセルトイのがちゃっぷ。営業10:00〜21:00(店舗により異なる・要確認)。 ※施設の方針(館内撮影お断り)により、館内の写真は掲載せずアイコンで案内しています。",
+  "points": [
+   "⭐1F西のトイレにおむつ替えコーナー",
+   "こどもトイレ(子供用の個室・小便器・低い手洗い)",
+   "多目的トイレに大きなベッド",
+   "⚠おむつ替えは女性トイレ側の通路の途中(男性は入りづらい)",
+   "1Fにミスド・ゼッテリア・ガチャ"
+  ],
+  "memo": "姪浜駅の駅ビル。1F西側(駐車場への出入口そば)のトイレに、こどもトイレとおむつ替えコーナー、大きなベッドのある多目的トイレがある(現地確認・2026年12月)。おむつ替えコーナーは女性トイレへ向かう通路の途中なので、パパ一人なら多目的トイレへ。1Fにミスタードーナツ・ゼッテリア・カプセルトイのがちゃっぷ。館内は撮影禁止のため写真はアイコンで案内。",
+  "added": "2026-12-02",
+  "photos": [
+   "ekimachi1-meinohama_01_1F館内図.jpg",
+   "ekimachi1-meinohama_icon01_おむつ替えコーナー(1F西).jpg",
+   "ekimachi1-meinohama_icon02_こどもトイレ.jpg",
+   "ekimachi1-meinohama_icon03_多目的トイレ.jpg",
+   "ekimachi1-meinohama_icon04_授乳のマーク.jpg",
+   "ekimachi1-meinohama_icon05_1Fにガチャとミスド.jpg"
+  ]
  }
 ]

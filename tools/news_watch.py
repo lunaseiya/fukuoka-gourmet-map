@@ -334,3 +334,9 @@ def toast(title, body):
 
 if __name__ == '__main__':
     main()
+    # 「これから開く」候補を開業予定リストへ渡し、前日のリマインドを足す(2026-12-03・しまむら天神の取りこぼし対策)
+    try:
+        import news_handoff
+        news_handoff.run(quiet=True)
+    except Exception as e:
+        print('news_handoff 失敗:', e)

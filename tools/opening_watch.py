@@ -204,6 +204,8 @@ SEED_FOUND = '2026-10-11'
 _LEAP52246 = 'https://fukuoka-leapup.jp/biz/202505.52246'
 _KYUDAI = 'https://fukuoka-leapup.jp/biz/202601.71308'
 SEEDS = [
+    ('PIETRO FACTORY PARK(ピエトロファクトリーパーク)', '工場見学', '2027年4月9日', 'https://prtimes.jp/main/html/rd/p/000000221.000044322.html', 'グランドオープン',
+     '工場見学エリア(ドレッシングの原点の映像・製造現場の見学)・ラベル作りのワークショップ・出来たてドレッシングのショップ・レストラン。工場棟は2026/5/13竣工・9月中旬本稼働、レストラン棟は建設中(ピエトロ公式リリース 2026/5/15)。愛称 &PARK', '福岡県古賀市青柳'),
     # (名前, 種別, 時期, 出典URL, イベント語, note, エリア)  ※エリアは所在が明らかなものだけ手で入れる
     ('清流公園 北側プロムナード・橋上広場', '公園', '2026年9月', CITY_PARKS, '供用開始', 'オープン済み(2026年9月11日供用開始)',
      '福岡市博多区中洲'),
@@ -953,6 +955,58 @@ def src_gnews_higashi(deep):
     return gnews_collect(GNEWS_QUERIES, higashi_town, HIGASHI_DROP_RE, None, lambda town: '福岡市東区', '東区')
 
 
+# ---- 企業立地・新工場・見学施設(2026-12-03 追加)
+# ピエトロ ファクトリーパーク(古賀市・立地協定2021年→発表2022年→開業2027年4月)を、構想の段階で拾えなかった。
+# 店の「オープン」ではなく「立地協定・新工場・新社屋・見学施設」の語で拾う。
+RICCHI_QUERIES = ['福岡 立地協定', '福岡県 進出協定 締結', '福岡県 新工場 建設', '福岡 新工場 工場見学', '福岡 新社屋 本社移転',
+                  '北九州 立地協定', '福岡 物流施設 新設 着工', '福岡 見学施設 オープン予定']
+RICCHI_RE = re.compile(r'立地協定|進出協定|新工場|工場新設|新社屋|本社移転|見学施設|工場見学|ファクトリー|新拠点|着工|起工')
+RICCHI_PLACE_RE = re.compile(r'福岡|博多|北九州|久留米|糸島|古賀|新宮|福津|宗像|粕屋|糟屋|志免|宇美|須恵|篠栗|久山|春日|大野城|太宰府|筑紫野|'
+                             r'那珂川|飯塚|直方|田川|行橋|苅田|大牟田|柳川|八女|筑後|朝倉|小郡|うきは|宮若|中間|遠賀|岡垣|水巻|芦屋')
+RICCHI_DROP_RE = re.compile(r'マンション|分譲|求人|採用|決算|株価|熊本|佐賀|長崎|大分|宮崎|鹿児島|山口|半導体受託|TSMC')
+
+
+def src_gnews_ricchi(deep):
+    import urllib.parse
+    from email.utils import parsedate_to_datetime
+    out, seen = [], set()
+    for q in RICCHI_QUERIES:
+        x = fetch(GNEWS % urllib.parse.quote(q))
+        pause()
+        if not x:
+            continue
+        n = 0
+        for it in re.findall(r'<item>(.*?)</item>', x, re.S):
+            tm = re.search(r'<title>(.*?)</title>', it, re.S)
+            lm = re.search(r'<link>(.*?)</link>', it, re.S)
+            pm = re.search(r'<pubDate>(.*?)</pubDate>', it, re.S)
+            if not tm or not lm:
+                continue
+            raw = strip_tags(tm.group(1).replace('&amp;', '&'))
+            title, _, media = raw.rpartition(' - ')
+            title = title or raw
+            if title in seen or not RICCHI_RE.search(title) or not RICCHI_PLACE_RE.search(title) or RICCHI_DROP_RE.search(title):
+                continue
+            seen.add(title)
+            pub = ''
+            if pm:
+                try:
+                    pub = parsedate_to_datetime(pm.group(1).strip()).date().isoformat()
+                except Exception:
+                    pub = ''
+            when, iso, ev = find_when(title)
+            qs = re.findall(r'[「『]([^」』]{2,40})[」』]', title)
+            name = max(qs, key=len) if qs else title[:44]
+            pl = RICCHI_PLACE_RE.search(title).group(0)
+            out.append(dict(name=name, kind='企業立地', event=ev or '', when=when or '未定', when_iso=iso or '', title=title,
+                            address='', area=pl, area_src='gnews', pub=pub, media=media.strip(),
+                            src='Googleニュース 企業立地(%s)' % (media.strip() or '?'), src_url=lm.group(1).strip(),
+                            note='記事 %s・見出しのみ(原本未確認)。買い手/事業者がファンド・金融系なら動画にしない' % pub))
+            n += 1
+        print('  「%s」 企業立地ヒット %d件' % (q, n))
+    return out
+
+
 def gnews_collect(queries, town_fn, drop_re, keep_re, ward_fn, label):
     import urllib.parse
     from email.utils import parsedate_to_datetime
@@ -1017,6 +1071,7 @@ SOURCES = [
     ('福岡市 公園づくり(Park-PFI)', src_city_parks),
     ('Googleニュース 福岡市東区(小さな店も)', src_gnews_higashi),
     ('Googleニュース 天神・博多(テナントの入居・移転も)', src_gnews_center),
+    ('Googleニュース 企業立地・新工場・見学施設', src_gnews_ricchi),
 ]
 
 
@@ -1277,6 +1332,10 @@ def main():
     show([x for x in items if x.get('area_src') != 'gnews'], '--all' in args, kind)
     show_higashi(items)
     show_higashi(items, pred=is_center, head='天神・博多(テナントの入居・移転も・子連れ/観光に関係するもの)')
+    try:
+        show_higashi(items, pred=lambda x: x.get('kind') == '企業立地', head='企業立地・新工場・見学施設(見出しのみ・原本未確認)')
+    except Exception as e:
+        print('  ! 企業立地の欄の表示に失敗: %s' % repr(e)[:100])
     print('OPENING_WATCH_DONE')
 
 

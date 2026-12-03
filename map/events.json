@@ -10401,74 +10401,6 @@
    "ip": false
   },
   {
-   "id": "cetevents610183",
-   "title": "12/5開催!「気」ってなんだろう？気のトレーニングスクールイベント",
-   "venue": "福岡市博多区",
-   "city": "福岡市博多区",
-   "pref": "",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "untilLabel": "",
-   "days": [
-    "2026-12-05"
-   ],
-   "n": 1,
-   "url": "https://iko-yo.net/events/610183",
-   "poster": "https://d2goguvysdoarq.cloudfront.net/system/event_photos/photos/1775832/normal.jpg?1795659011",
-   "price": null,
-   "time": null,
-   "free": false,
-   "memo": [
-    "✨️「気」はすべてのパワーの源✨️「気」を味方にして、心も身体も元気に陽気🌟"
-   ],
-   "verified": false,
-   "spot": null,
-   "lat": null,
-   "lng": null,
-   "kids": false,
-   "ks": 0,
-   "score": 10,
-   "src": "いこーよ",
-   "near": [],
-   "img": "cetevents610183.jpg",
-   "rank": 6,
-   "ip": false
-  },
-  {
-   "id": "cetevents606042",
-   "title": "フィスバンBaby Race／北九州市",
-   "venue": "北九州市戸畑区",
-   "city": "北九州市戸畑区",
-   "pref": "",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "untilLabel": "",
-   "days": [
-    "2026-12-05"
-   ],
-   "n": 1,
-   "url": "https://iko-yo.net/events/606042",
-   "poster": "https://d2goguvysdoarq.cloudfront.net/system/event_photos/photos/1768435/normal.png?1791471583",
-   "price": null,
-   "time": null,
-   "free": false,
-   "memo": [
-    "かわいい赤ちゃんたちの真剣勝負！ハイハイレースでご家族の思い出を作りませんか😊"
-   ],
-   "verified": false,
-   "spot": null,
-   "lat": null,
-   "lng": null,
-   "kids": false,
-   "ks": 0,
-   "score": 10,
-   "src": "いこーよ",
-   "near": [],
-   "img": "cetevents606042.jpg",
-   "rank": 6,
-   "ip": false
-  },
-  {
    "id": "ckajpevent16683",
    "title": "リバーサイドパーク小森野地区（久留米市）",
    "venue": "",
@@ -10497,6 +10429,38 @@
    "src": "県公式",
    "near": [],
    "img": "ckajpevent16683.jpg",
+   "rank": 6,
+   "ip": false
+  },
+  {
+   "id": "cetkyurekievent",
+   "title": "九州歴史資料館 ミュージアムナイト2026",
+   "venue": "小郡市観光協会",
+   "city": "小郡市",
+   "pref": "",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "untilLabel": "",
+   "days": [
+    "2026-12-05"
+   ],
+   "n": 1,
+   "url": "https://kanko-ogori.net/kyureki-event/",
+   "poster": "https://kanko-ogori.net/wp-content/uploads/2023/05/a11b4bb3ba448d1fa402ac3dc62cc91f-1.jpg",
+   "price": null,
+   "time": null,
+   "free": false,
+   "memo": null,
+   "verified": false,
+   "spot": null,
+   "lat": null,
+   "lng": null,
+   "kids": false,
+   "ks": 0,
+   "score": 10,
+   "src": "小郡市観光協会",
+   "near": [],
+   "img": "cetkyurekievent.jpg",
    "rank": 6,
    "ip": false
   },
@@ -10603,6 +10567,41 @@
    "ip": false
   },
   {
+   "id": "cetevents607027",
+   "title": "キッズマネースクール★ワクワクおかいもの大作戦",
+   "venue": "宗像市",
+   "city": "宗像市",
+   "pref": "",
+   "start": "2026-12-06",
+   "end": "2026-12-06",
+   "untilLabel": "",
+   "days": [
+    "2026-12-06"
+   ],
+   "n": 1,
+   "url": "https://iko-yo.net/events/607027",
+   "poster": "https://d2goguvysdoarq.cloudfront.net/system/event_photos/photos/1769288/normal.png?1791563083",
+   "price": null,
+   "time": null,
+   "free": true,
+   "memo": [
+    "【参加無料】親子で楽しむ体験型のお金のイベント"
+   ],
+   "verified": false,
+   "spot": null,
+   "lat": null,
+   "lng": null,
+   "kids": true,
+   "ks": 19,
+   "score": 31,
+   "src": "いこーよ",
+   "near": [],
+   "img": "cetevents607027.jpg",
+   "pick": "2026-12-03",
+   "rank": 35,
+   "ip": false
+  },
+  {
    "id": "c135b1fb10b7705",
    "title": "イオンDE健康大作戦～カラダのピンチを救え！～",
    "venue": "イオンモール大牟田",
@@ -10664,8 +10663,7 @@
     }
    ],
    "img": "c135b1fb10b7705.jpg",
-   "pick": "2026-12-03",
-   "rank": 37,
+   "rank": 27,
    "ip": false
   },
   {
@@ -11111,6 +11109,38 @@
      "booking": null
     }
    ],
+   "rank": 10,
+   "ip": false
+  },
+  {
+   "id": "cnetfuyumatsuri",
+   "title": "2026 おごおり冬まつり",
+   "venue": "小郡市観光協会",
+   "city": "小郡市",
+   "pref": "",
+   "start": "2026-12-06",
+   "end": "2026-12-06",
+   "untilLabel": "",
+   "days": [
+    "2026-12-06"
+   ],
+   "n": 1,
+   "url": "https://kanko-ogori.net/fuyumatsuri/",
+   "poster": "https://kanko-ogori.net/wp-content/uploads/2025/11/ad8f334404ec5cf65f91efa589c47499.jpg",
+   "price": null,
+   "time": null,
+   "free": false,
+   "memo": null,
+   "verified": false,
+   "spot": null,
+   "lat": null,
+   "lng": null,
+   "kids": false,
+   "ks": 4,
+   "score": 14,
+   "src": "小郡市観光協会",
+   "near": [],
+   "img": "cnetfuyumatsuri.jpg",
    "rank": 10,
    "ip": false
   },
@@ -14943,6 +14973,48 @@
    "score": 4,
    "src": "福岡市(新着イベント)",
    "near": [],
+   "rank": 4,
+   "ip": false
+  },
+  {
+   "id": "c82a4e383962026",
+   "title": "門司港レトロイルミネーションライブ2026",
+   "venue": "門司港レトロ",
+   "city": "北九州市門司区",
+   "pref": "",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "untilLabel": "",
+   "days": [
+    "2026-12-13"
+   ],
+   "n": 1,
+   "url": "https://www.mojiko.info/event/info/%e9%96%80%e5%8f%b8%e6%b8%af%e3%83%ac%e3%83%88%e3%83%ad%e3%82%a4%e3%83%ab%e3%83%9f%e3%83%8d%e3%83%bc%e3%82%b7%e3%83%a7%e3%83%b3%e3%83%a9%e3%82%a4%e3%83%962026/",
+   "poster": "https://www.mojiko.info/event/ev/wp-content/uploads/2026/11/イルミネーションライブ-1333x1000.jpg",
+   "price": null,
+   "time": null,
+   "free": false,
+   "memo": null,
+   "verified": false,
+   "spot": null,
+   "lat": 33.948496,
+   "lng": 130.964181,
+   "kids": false,
+   "ks": 0,
+   "score": 4,
+   "src": "門司港レトロ",
+   "venueMatch": "aso160903",
+   "near": [
+    {
+     "id": "kanmonkaikyoumyuujiamu",
+     "name": "関門海峡ミュージアム",
+     "genre": "ミュージアム",
+     "km": 0.85,
+     "tabelog": null,
+     "asoview": "https://www.asoview.com/base/160861/",
+     "booking": null
+    }
+   ],
    "rank": 4,
    "ip": false
   },

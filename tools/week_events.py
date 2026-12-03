@@ -1531,6 +1531,87 @@ def from_loft():
     return rows
 
 
+# ───────── 小郡市観光協会 / 門司港レトロ【2026-12-03追加】─────────
+#  @maru.kyusyu の週末カルーセル(11/28-29・12/5-6 の28件)と突き合わせたら18件が未取得で、
+#  **市町村・商工会のまつり**と**公園/道の駅のマルシェ**に偏っていた(いこーよ・県公式・
+#  よかなびのどこにも無い)。観光協会のサイトは形が素直なので1つずつ足していく。
+#  小郡: トップの「イベント情報」= <article>… card-title / card-date【期日】/ <a href> / data-src
+#  門司港: /event/index.html の <ul class="event-article"> <li>… event-article-title / -date
+#    ⚠広告の <li> が混ざる(title が無いので飛ばす)。日付は「12/13［日］」「11/14［土］- 2027/5/23［日］」
+#  ⚠調べたが足していないもの:
+#    ・iwafu.com(チラシのまとめ)… robots.txt が ClaudeBot ほか AI 巡回を名指しで拒否 → 使わない
+#    ・福岡国際センター/マリンメッセ … 催事一覧がJS描画(HTMLに日付が無い)。ブラウザ経由が要る
+#    ・筑紫野/那珂川/古賀の市カレンダー … 健診・分別収集・おはなし会が大半で、まつりは載らない
+OGK = 'https://kanko-ogori.net/'
+
+
+def from_ogori():
+    rows = []
+    try:
+        h = M.fetch(OGK)
+    except Exception as ex:
+        print('  ! 小郡市観光協会 %s' % type(ex).__name__, file=sys.stderr)
+        return rows
+    seen = set()
+    for c in re.findall(r'<article[\s\S]*?</article>', h):
+        ti = re.search(r'card-title">([\s\S]*?)</p>', c)
+        de = re.search(r'card-date">([\s\S]*?)</span>', c)
+        u = re.search(r'<a href="([^"]+)"', c)
+        im = re.search(r'data-src="([^"]+\.(?:jpe?g|png|webp))"', c)
+        if not (ti and de and u) or u.group(1) in seen:
+            continue
+        seen.add(u.group(1))
+        raw = n(de.group(1)).replace('【期日】', '')
+        a, e, days = jspan(raw)
+        if a == 'ended' or not a:
+            continue
+        a, e = _fix_year(a, e)
+        rows.append({'src': '小郡市観光協会', 'title': n(ti.group(1)), 'city': '小郡市',
+                     'venue': '', 'place': '', 'url': u.group(1), 'span': (a, e),
+                     'days_list': days, 'raw': raw, 'free': False, 'lead': '',
+                     'poster': im.group(1) if im else None})
+    print('  小郡市観光協会 %d件' % len(rows), file=sys.stderr)
+    return rows
+
+
+MOJ = 'https://www.mojiko.info/event/index.html'
+
+
+def from_mojiko():
+    rows = []
+    try:
+        h = M.fetch(MOJ)
+    except Exception as ex:
+        print('  ! 門司港レトロ %s' % type(ex).__name__, file=sys.stderr)
+        return rows
+    for ul in re.findall(r'<ul class="event-article">([\s\S]*?)</ul>', h):
+        for li in re.findall(r'<li>([\s\S]*?)</li>', ul):
+            ti = re.search(r'event-article-title">([\s\S]*?)</h4>', li)
+            de = re.search(r'event-article-date">([\s\S]*?)</p>', li)
+            u = re.search(r'<a href="([^"]+)"', li)
+            im = re.search(r'<img[^>]+src="([^"]+)"', li)
+            if not (ti and de and u):
+                continue
+            raw = re.sub(r'[［\[][^］\]]*[］\]]', '', n(de.group(1)))     # 曜日の ［日］ を落とす
+            if re.search(r'頃|旬', raw):          # 「11月中旬頃-」は開始日が決まっていない
+                continue
+            # 「12/13」「2026/11/14」を jspan が読める「12月13日」「2026年11月14日」にする
+            raw = re.sub(r'(20\d{2})/(\d{1,2})/(\d{1,2})', r'\g<1>年\g<2>月\g<3>日', raw)
+            raw = re.sub(r'(?<!\d)(\d{1,2})/(\d{1,2})(?!\d)', r'\g<1>月\g<2>日', raw)
+            raw = re.sub(r'日\s*-\s*', '日〜', raw)
+            a, e, days = jspan(raw)
+            if a == 'ended' or not a:
+                continue
+            a, e = _fix_year(a, e)
+            rows.append({'src': '門司港レトロ', 'title': n(ti.group(1)),
+                         'city': '北九州市門司区', 'venue': '門司港レトロ', 'place': '',
+                         'url': u.group(1), 'span': (a, e), 'days_list': days,
+                         'raw': raw, 'free': False, 'lead': '',
+                         'poster': im.group(1) if im else None})
+    print('  門司港レトロ %d件' % len(rows), file=sys.stderr)
+    return rows
+
+
 # ───────── よかなび(福岡市公式観光)【2026-09-16追加】─────────
 #  **福岡市内の公園・広場で開かれる民間イベント**の源。イオン系・県公式のどちらにも出てこない。
 #  取りこぼしていた「第3回福岡からあげフェス2026(舞鶴公園 三の丸広場)」がここにある。
@@ -2286,7 +2367,7 @@ def main():
     ap.add_argument('--to', dest='t')
     ap.add_argument('--n', type=int, default=12)
     ap.add_argument('--src', default='mall,lala,canal,icp,ie,kgk,map,ikoyo,pref,'
-                                     'daimaru,hankyu,mitsukoshi,loft,yokanavi,kurume,torius,hkc,aeonkyushu,'
+                                     'daimaru,hankyu,mitsukoshi,loft,ogori,mojiko,yokanavi,kurume,torius,hkc,aeonkyushu,'
                                      'across,branch,konoha,ezo,yume,fcity,boatrace,manual')
     ap.add_argument('--detail', action='store_true', help='採用分の個別ページも開く(商業施設のみ)')
     ap.add_argument('--all', action='store_true')
@@ -2310,6 +2391,7 @@ def main():
                   ('daimaru', from_daimaru), ('hankyu', from_hankyu),
                   # 【2026-12-03追加】キャラクターの展覧会・ポップアップの源
                   ('mitsukoshi', from_mitsukoshi), ('loft', from_loft),
+                  ('ogori', from_ogori), ('mojiko', from_mojiko),
                   ('yokanavi', from_yokanavi), ('kurume', from_kurume),
                   # 【2026-09-17追加】トリアス久山(糟屋郡久山町)。日付がISOで最も確実
                   ('torius', from_torius),

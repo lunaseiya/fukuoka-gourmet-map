@@ -87,12 +87,40 @@ IP = re.compile(
     # そのほか子連れイベントで実際に見かけるIP
     r'トミカ|プラレール|シルバニア|リカちゃん|ミニオン|スティッチ|'
     r'妖怪ウォッチ|しまじろう|ドゲンジャーズ|ムーミン|バーバパパ|'
-    r'パンダコパンダ|トム.?ジェリー|ミッキー|ドラゴンボール|NARUTO|ナルト')
+    r'パンダコパンダ|トム.?ジェリー|ミッキー|ドラゴンボール|NARUTO|ナルト|'
+    # 【2026-12-03追加】@maru.kyusyu のキャラクターイベント15選と突き合わせて抜けていた分。
+    #   ここに無いと**マップ側がポスターを自前で保持してしまう**(ハリー・ポッター等)
+    r'ハリー.?ポッター|マホウドコロ|ポムポムプリン|ポチャッコ|はぴだんぶい|ぷよぷよ|'
+    r'チョッパー|CHOPPER|ONEPIECE|パンどろぼう|(?<![メパ])ロディ|(?-i:RODY)|LINEFRIENDS|うさまる|えもじの子|'
+    r'ガンダム|トイ.?ストーリー|PEACEMINUSONE|プーさん|にしむらゆうじ|ごきげんぱんだ|'
+    r'細田守|時をかける少女|サマーウォーズ|おぱんちゅ|んぽちゃむ|mofusand|モフサンド|'
+    r'おさるのジョージ|ペネロペ|ノンタン|ミャクミャク|ブルーイ|BT21|サンエックス|'
+    r'セーラームーン|名探偵|ポケットモンスター|Pokemon|POKEMON|SNOOPY|PEANUTS|Disney|DISNEY',
+    re.I)
 
 
-def poster_ok(title, lead=''):
-    """ポスターを貼ってよいか。IPキャラが絡むものは False(テキストカードで代替する)"""
-    return not IP.search(re.sub(r'[\s　]+', '', (title or '') + (lead or '')))
+def is_ip(title, lead=''):
+    """キャラクター(版元の権利が重なる)イベントか"""
+    return bool(IP.search(re.sub(r'[\s　]+', '', (title or '') + (lead or ''))))
+
+
+# 【2026-12-03ユーザー決定】SNSのカルーセルは、キャラクターものも**公式の告知画像なら貼る**
+#   (無改変・©表記を残す・出典を書く・表紙には使わない・連絡が来たらすぐ消す・
+#    会期後の翌月頭にアーカイブ/自分のみ)。
+#   **マップ(export_events.py)は今まで通り貼らない**: GitHubに置いているので、
+#   削除の申し立てが来ると投稿1本ではなくマップ全体が止まりうる。
+#   → SNS側の呼び出しだけ sns=True を渡す。マップ側は引数なしのまま
+SNS_IP_OK = True
+IP_PROMO = re.compile(r'キャンペーン|プレゼント|応募|抽選|ポイント|スクラッチ|クーポン|セール|SALE|'
+                      r'発売|予約受付|入荷|福袋|買って|お買い上げ|お買上げ', re.I)
+
+
+def poster_ok(title, lead='', sns=False):
+    """ポスターを貼ってよいか。マップ(sns=False)はIPキャラが絡むものは False。
+    SNSのカルーセル(sns=True)は SNS_IP_OK の間は貼ってよい"""
+    if sns and SNS_IP_OK:
+        return True
+    return not is_ip(title, lead)
 
 
 
@@ -1364,6 +1392,7 @@ def from_hankyu():
         a, e, days = jspan(raw)
         if a == 'ended':
             continue
+        a, e = _fix_year(a, e)     # 「12/26〜1/11」の年またぎ(スヌーピーフェスが 2026-01-11 終了になっていた)
         # 「● 8階 催場」の部分を place に回す(会場の階)
         pl = ''
         for part in raw.split('/'):
@@ -1376,6 +1405,129 @@ def from_hankyu():
                      'raw': raw, 'free': False, 'lead': '',
                      'poster': (im.group(1) if im and im.group(1).startswith('http') else None)})
     print('  博多阪急 %d件' % len(rows), file=sys.stderr)
+    return rows
+
+
+# ───────── 福岡三越 / ロフト【2026-12-03追加】─────────
+#  キャラクターの展覧会・ポップアップの源。@maru.kyusyu の15選と突き合わせて、
+#  大たまごっち展・にしむらゆうじのひみつ展(三越)、CHOPPER's POP UP SHOP(天神ロフト)、
+#  ぷよぷよ×はぴだんぶい(ららぽーと福岡ロフト)が取れていなかった。
+#  三越: トップの pickup-news に 催し名・会期・個別URL・画像が静的HTMLで入っている
+#    (催物カレンダー /event_calendar.html はJS描画で読めない)。
+#    ⚠会期に年が無く「12月29日 ～ 1月25日」と年をまたぐ。jspan は終了を同じ年に置くので
+#      終了<開始 なら終了を1年進める。「開催中 ～ 1月18日」は開始=今日にする
+#  ロフト: 店舗ページの「イベント」欄は題名と画像だけで会期が無い → 個別ページの本文から読む。
+#    会期が読めないものは載せない(推測で埋めない)
+MTK = 'https://www.iwataya-mitsukoshi.mistore.jp'
+MTK_ITEM = re.compile(r'<div class="pickup-news__item">([\s\S]*?)class="box-link"')
+MTK_SKIP = re.compile(r'お歳暮|お中元|おせち|福袋|ギフト|バレンタイン|ホワイトデー|ランドセル|'
+                      r'友の会|カード|ご優待|物産|催事場のご案内|美術画廊|インフォメーション|'
+                      r'BEAUTY|ブラックフライデー|ケーキ|セール|SALE')
+
+
+def _fix_year(a, e):
+    if a and e and a not in ('ended', False) and e < a:
+        try:
+            e = e.replace(year=e.year + 1)
+        except ValueError:
+            pass
+    return a, e
+
+
+def from_mitsukoshi():
+    rows = []
+    try:
+        h = M.fetch(MTK + '/mitsukoshi.html')
+    except Exception as ex:
+        print('  ! 福岡三越 %s' % type(ex).__name__, file=sys.stderr)
+        return rows
+    seen = set()
+    for b in MTK_ITEM.findall(h):
+        ti = re.search(r'pickup-news__title">([\s\S]*?)</h4>', b)
+        tx = re.search(r'pickup-news__text">([\s\S]*?)</p>', b)
+        u = re.search(r'<a href="([^"]+)"', b)
+        im = re.search(r'<img src="([^"]+)"', b)
+        if not (ti and tx and u):
+            continue
+        title = n(ti.group(1))
+        url = u.group(1) if u.group(1).startswith('http') else MTK + u.group(1)
+        if url in seen or MTK_SKIP.search(title):
+            continue
+        seen.add(url)
+        raw = n(tx.group(1))
+        a, e, days = jspan(raw)
+        if a == 'ended' or not a:
+            continue
+        if re.match(r'\s*開催中', raw):
+            a = date.today()
+        a, e = _fix_year(a, e)
+        if e < date.today():
+            continue
+        img = None
+        if im:
+            img = im.group(1) if im.group(1).startswith('http') else MTK + im.group(1)
+            img = img.replace('.transform/thumbnail/img.jpg', '.transform/uploaded/img.jpg')
+        rows.append({'src': '福岡三越', 'title': title,
+                     'city': '福岡市中央区', 'venue': '福岡三越', 'place': '',
+                     'url': url, 'span': (a, e), 'days_list': days,
+                     'raw': raw, 'free': False, 'lead': '', 'poster': img})
+    print('  福岡三越 %d件' % len(rows), file=sys.stderr)
+    return rows
+
+
+LOFT = 'https://www.loft.co.jp'
+LOFT_SHOPS = (('29', '天神ロフト', '福岡市中央区', 'ミーナ天神4階'),
+              ('543', 'ららぽーと福岡ロフト', '福岡市博多区', 'ららぽーと福岡2階'),
+              ('81', '小倉ロフト', '北九州市小倉北区', ''),
+              ('545', '久留米ロフト', '久留米市', ''))
+LOFT_LI = re.compile(r'<li id="event_\d+">([\s\S]*?)</li>')
+LOFT_SPAN = re.compile(r'(?:20\d{2}年)?\s*\d{1,2}月\s*\d{1,2}日[^。\n]{0,12}?[〜～~-]\s*'
+                       r'(?:20\d{2}年)?\s*(?:\d{1,2}月\s*)?\d{1,2}日')
+
+
+def from_loft():
+    rows = []
+    for sid, vname, city, place in LOFT_SHOPS:
+        try:
+            h = M.fetch(LOFT + '/shop_list/detail.php?shop_id=' + sid)
+        except Exception as ex:
+            print('  ! %s %s' % (vname, type(ex).__name__), file=sys.stderr)
+            continue
+        if vname.replace('ロフト', '') not in n(h)[:4000] and vname not in h:
+            # shop_id が別の店を指していたら使わない(番号の思い込みで他県の店を載せない)
+            print('  ! %s shop_id=%s が別の店のページ' % (vname, sid), file=sys.stderr)
+            continue
+        for b in LOFT_LI.findall(h):
+            u = re.search(r'href="([^"]+)"', b)
+            ti = re.search(r'subItemTtl">([\s\S]*?)</p>', b)
+            im = re.search(r'<img src="([^"]+)"', b)
+            if not (u and ti):
+                continue
+            title = re.sub(r'^【予告】', '', n(ti.group(1))).strip()
+            url = LOFT + html.unescape(u.group(1))
+            try:
+                d = unicodedata.normalize('NFKC', n(M.fetch(url))).translate(DASH)
+            except Exception:
+                continue
+            k = d.find(title[:8])
+            body = d[k:] if k >= 0 else d
+            m = LOFT_SPAN.search(unicodedata.normalize('NFKC', body).translate(DASH))
+            if not m:
+                continue
+            raw = m.group(0)
+            a, e, days = jspan(raw)
+            if a == 'ended' or not a:
+                continue
+            a, e = _fix_year(a, e)
+            if e < date.today():
+                continue
+            rows.append({'src': 'ロフト', 'title': title, 'city': city,
+                         'venue': vname, 'place': place, 'url': url,
+                         'span': (a, e), 'days_list': days, 'raw': raw,
+                         'free': False, 'lead': '',
+                         'poster': im.group(1) if im else None})
+            time.sleep(1)
+    print('  ロフト %d件' % len(rows), file=sys.stderr)
     return rows
 
 
@@ -2134,7 +2286,7 @@ def main():
     ap.add_argument('--to', dest='t')
     ap.add_argument('--n', type=int, default=12)
     ap.add_argument('--src', default='mall,lala,canal,icp,ie,kgk,map,ikoyo,pref,'
-                                     'daimaru,hankyu,yokanavi,kurume,torius,hkc,aeonkyushu,'
+                                     'daimaru,hankyu,mitsukoshi,loft,yokanavi,kurume,torius,hkc,aeonkyushu,'
                                      'across,branch,konoha,ezo,yume,fcity,boatrace,manual')
     ap.add_argument('--detail', action='store_true', help='採用分の個別ページも開く(商業施設のみ)')
     ap.add_argument('--all', action='store_true')
@@ -2156,6 +2308,8 @@ def main():
                   ('ikoyo', lambda: from_ikoyo(f, t)), ('pref', from_pref),
                   # 【2026-09-16追加】百貨店2館 + 福岡市の公園/広場 + 久留米
                   ('daimaru', from_daimaru), ('hankyu', from_hankyu),
+                  # 【2026-12-03追加】キャラクターの展覧会・ポップアップの源
+                  ('mitsukoshi', from_mitsukoshi), ('loft', from_loft),
                   ('yokanavi', from_yokanavi), ('kurume', from_kurume),
                   # 【2026-09-17追加】トリアス久山(糟屋郡久山町)。日付がISOで最も確実
                   ('torius', from_torius),
@@ -2210,7 +2364,15 @@ def main():
         s = re.sub(r'[\s　]+', '', r['title'])
         if M.DROP_HARD.search(s):      # 子連れ語でも救わない区分(旅行商品・募集等)
             return True
-        return bool(M.DROP.search(s)) and not M.SAVE.search(s)
+        if not M.DROP.search(s) or M.SAVE.search(s):
+            return False
+        # 【2026-12-03】キャラクターもののポップアップ・マーケット・展は「物販」でも落とさない
+        #   (ムーミンマーケットが「マーケット」で落ちていた)。ユーザー決定: キャラクターの
+        #   お店も載せ、マップでは「キャラクター」の絞り込みに入れる。
+        #   ⚠買い物キャンペーン・応募・ポイント・セールは救わない(イベントではなく販促)
+        if is_ip(s) and not IP_PROMO.search(s):
+            return False
+        return True
     dropped = [r for r in inwin if drop_it(r)]
     keep = [r for r in inwin if not drop_it(r)]
     print('会期が対象期間にかかる %d件 → 除外 %d件 → %d件'
@@ -2267,7 +2429,14 @@ def main():
                 same_span = r1['span'][1] == r2['span'][1]
             else:
                 same_span = r1['span'] == r2['span']
-            if same_span and same_city and common_run(k1, k2):
+            # ⚠**同じ源に並んでいる2件は別のイベント**【2026-12-03】。博多阪急の
+            #   「クリスマスマーケット2026」と「ムーミンマーケット2026」(同時開催・同じ会期)が
+            #   共通「マーケット2026」で束ねられ、ムーミンが消えていた。
+            #   ⚠同じ源の重複掲載(いこーよが会場違いで2件載せる等)は今まで通り束ねたいので、
+            #     止めるのは「同じ源で、片方だけがキャラクターもの」のときに限る
+            same_src = bool({x['src'] for x in grp[k1]} & {x['src'] for x in grp[k2]})
+            differ = same_src and (is_ip(k1) != is_ip(k2))
+            if same_span and same_city and not differ and common_run(k1, k2):
                 print('  束ね: %s ← %s' % (k1[:26], k2[:26]), file=sys.stderr)
                 grp[k1] += grp[k2]
                 merged_keys[k2] = k1

@@ -254,7 +254,7 @@ const HOL = {'2026-09-21':'敬老の日','2026-09-22':'国民の休日','2026-09
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,
   c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-let DOC = null, kidsOnly = true, city = '', freeOnly = false;
+let DOC = null, kidsOnly = true, city = '', freeOnly = false, charOnly = false;
 let shown = {};            // 日付ごとに「何件まで出したか」(日を変えたらリセットする)
 
 /* ★エリアの絞り込み【2026-09-18ユーザー要望】
@@ -355,11 +355,17 @@ function boot(){
   LIVE.forEach(e => { if (e.city) cs[e.city] = (cs[e.city]||0)+1; });
   const top = Object.entries(cs).sort((a,b)=>b[1]-a[1]).slice(0,10);
   const fl = document.getElementById('filters');
+  // 【2026-12-03追加】「キャラクター」= 版元のあるキャラクターのイベント・ポップアップ(e.ip)。
+  //   物販だけのポップアップは子連れ点が低く既定では隠れるので、このボタンを押した間は
+  //   子連れ点に関係なく出す。該当が0件のときはボタン自体を出さない
+  const nChar = LIVE.filter(e => e.ip).length;
   fl.innerHTML = '<button class="fb" id="fFree" aria-pressed="false">無料だけ</button>'
+    + (nChar ? `<button class="fb" id="fChar" aria-pressed="false">キャラクター ${nChar}</button>` : '')
     + top.map(([c,n]) => `<button class="fb" data-city="${esc(c)}" aria-pressed="false">${esc(c)} ${n}</button>`).join('');
   fl.addEventListener('click', ev => {
     const b = ev.target.closest('.fb'); if (!b) return;
     if (b.id === 'fFree') { freeOnly = !freeOnly; b.setAttribute('aria-pressed', freeOnly); }
+    else if (b.id === 'fChar') { charOnly = !charOnly; b.setAttribute('aria-pressed', charOnly); }
     else {
       const c = b.dataset.city;
       city = (city === c) ? '' : c;
@@ -433,7 +439,8 @@ function initLightbox(){
 }
 
 function pass(e){
-  if (kidsOnly && !e.kids) return false;
+  if (charOnly && !e.ip) return false;
+  if (kidsOnly && !e.kids && !(charOnly && e.ip)) return false;
   // ⚠**市区を個別に選んでいる間はエリアの絞りを無視する**【2026-09-18】。
   //   そうしないと「エリア=福岡市だけON」+「市区=大牟田」で0件になって詰まる。
   //   市区のほうが具体的な指定なので市区を勝たせる

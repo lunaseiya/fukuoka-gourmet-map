@@ -128,7 +128,7 @@ def load(f, t):
         # ⚠**IPコラボのポスターは貼らない**(ポケモン/プリキュア/サンリオ/ちいかわ/
         #   パウ・パトロール等。版元の権利が重なり施設側にも再配布権が無い)。
         #   判定は week_events.poster_ok() を使う。貼れない回は**情報量で補う**
-        po = r.get('poster') if W.poster_ok(r['title'], r.get('lead')) else None
+        po = r.get('poster') if W.poster_ok(r['title'], r.get('lead'), sns=True) else None
         out.append({'sc': sc, 'ka': ka, 'days': dd, 'n': len(dd), 't': tt,
                     'v': venue(r, tt, head), 'price': sp.get('price') or '',
                     'time': sp.get('time') or '', 'url': r['url'], 'poster': po})

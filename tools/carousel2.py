@@ -183,7 +183,7 @@ def slot(ev, col, extra):
         # ⚠**IPコラボのポスターは貼らない**(方針)。poster_ok を通さずに
         #   get_poster していて、カービィのポスターを貼ってしまっていた(2026-09-19)
         import week_events as _W0
-        if _W0.poster_ok(ev.get('title'), ev.get('lead')):
+        if _W0.poster_ok(ev.get('title'), ev.get('lead'), sns=True):
             pim = get_poster(ev['poster'])
     if pim is not None:
         box = ImageOps.contain(pim, (PW, PH), Image.LANCZOS)
@@ -206,7 +206,7 @@ def slot(ev, col, extra):
         # ⚠**理由で文言を分ける**。万代のようにIPではなく**源が画像を持っていない**回に
         #   「キャラクターの権利が…」と出すのは嘘になる(2026-09-19の試作で発覚)
         import week_events as _W
-        if ev.get('poster') and not _W.poster_ok(ev.get('title'), ev.get('lead')):
+        if ev.get('poster') and not _W.poster_ok(ev.get('title'), ev.get('lead'), sns=True):
             note = ('キャラクターの権利が', 'あるため、ポスターは', 'お見せできません')
         else:
             note = ('告知の画像が', '公開されていません', '(詳細は主催ページで)')

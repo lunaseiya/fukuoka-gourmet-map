@@ -27,7 +27,7 @@ STALE_DAYS = 3          # これより古かったら収集からやる
 WINDOW_DAYS = 13        # 収集する窓(今日 + 13日 = 14日間。events.json の窓と同じ)
 
 NEED = ['mall', 'lala', 'canal', 'icp', 'ie', 'kgk', 'map', 'ikoyo', 'pref',
-        'daimaru', 'hankyu', 'yokanavi', 'kurume', 'torius', 'hkc', 'aeonkyushu',
+        'daimaru', 'hankyu', 'mitsukoshi', 'loft', 'yokanavi', 'kurume', 'torius', 'hkc', 'aeonkyushu',
         'across', 'branch', 'konoha', 'ezo', 'yume', 'boatrace', 'manual']
 
 

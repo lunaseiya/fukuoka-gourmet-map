@@ -697,6 +697,9 @@ def main():
     print('  カルーセル掲載として印を付けた %d件' % npick)
     for r in out:
         r['rank'] = rank(r)
+        # 【2026-12-03】キャラクターもの(版元あり)の印。画面の「キャラクター」絞り込みに使う。
+        #   ポスターはマップでは持たない(poster_ok が弾く)ので、文字と公式リンクだけになる
+        r['ip'] = W.is_ip(r['title'])
     out.sort(key=lambda x: (x['days'][0], -x['rank'], -x['ks'], x['title']))
     doc = {'generated': date.today().isoformat(),
            'from': t0.isoformat(), 'to': t1.isoformat(),

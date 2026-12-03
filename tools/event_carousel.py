@@ -613,7 +613,7 @@ def card(ev, idx, extra=None, days=None, cur=None):
     if ev.get('badge'):
         y += 30          # バッジがタイトルに掛からないよう、ポスターを少し下げて角に掛ける余白を作る
     # ポスター(IP絡みは貼らない)
-    ok = W.poster_ok(ev['title'], ev.get('lead'))
+    ok = W.poster_ok(ev['title'], ev.get('lead'), sns=True)   # 2026-12-03: SNSはIPも公式画像なら貼る
     # ★`_イベント補足.json` に `"no_poster": true` と書いた回は貼らない【2026-10-16】
     #   源の画像が「ポスター」ではなく**来場者が写った現地写真**のことがある
     #   (ちっご祭2026=県公式の画像が吹奏楽部と観客の写真だった)。
@@ -1008,9 +1008,9 @@ def main():
         p = os.path.join(out, name + '.jpg')
         im.save(p, quality=92)
     print('%d枚 → %s' % (len(pages), os.path.normpath(out)))
-    ng = [e['title'] for e in evs if not W.poster_ok(e['title'], e.get('lead'))]
+    ng = [e['title'] for e in evs if W.is_ip(e['title'], e.get('lead'))]
     if ng:
-        print('※IP絡みでポスターを貼らなかったもの %d件:' % len(ng))
+        print('※キャラクターものの公式画像を使う回 %d件(バッジを重ねない・出典を書く・会期後の翌月頭に片付け):' % len(ng))
         for x in ng:
             print('   -', x[:60])
 

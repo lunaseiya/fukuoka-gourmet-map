@@ -265,6 +265,69 @@ def cover(sub, n, total, hook=None, photo=None, tail=None, cta=None, badge_img=N
 
 
 
+def cover_date(f, t, n, hook=None, photo=None, tail=None, cta=None, badge_img=None):
+    """表紙の「日付が主役」版【2026-12-03ユーザー「日付がもう少し目立つように。
+    そろそろ見慣れてきた」】。日めくりの札(上が赤い帯=曜日、下が大きな月/日)を横に並べる。
+    2日なら2枚、3日以上は「初日 〜 最終日」の2枚。背景・県バッジ・下端の余白は cover() と同じ"""
+    WD = '月火水木金土日'
+    if photo and os.path.exists(photo):
+        src = ImageOps.exif_transpose(Image.open(photo)).convert('RGB')
+        ch = int(src.width * H_ / W_)
+        src = src.crop((0, 0, src.width, min(ch, src.height)))
+        im = src.resize((W_, H_), Image.LANCZOS).convert('RGBA')
+        g = Image.new('L', (1, H_))
+        for y in range(H_):
+            k = max(0.0, (y / H_ - 0.30) / 0.70)
+            g.putpixel((0, y), int(232 * (k ** 1.15)))
+        sc = Image.new('RGBA', (W_, H_), (12, 10, 14, 255))
+        sc.putalpha(g.resize((W_, H_)))
+        im.alpha_composite(sc)
+    else:
+        im = Image.new('RGBA', (W_, H_), (40, 36, 34, 255))
+    d = ImageDraw.Draw(im)
+    if badge_img is not None:
+        shadow(im, badge_img, (45, 45), blur=18, alpha=70, dy=6)
+    else:
+        shadow(im, pill('福岡', PREF_RED, 40), (72, 86))
+    y = H_ - 760
+    fh = font(ROUND, 84)
+    hook = hook or '今週末どうする？'
+    while d.textlength(hook, font=fh) > W_ - 110 and fh.size > 54:
+        fh = font(ROUND, fh.size - 3)
+    outline(d, (W_ // 2, y), hook, fh, (255, 255, 255, 255), 8)
+    y += fh.size + 34
+    days = [f, t] if t != f else [f]
+    multi = (t - f).days >= 2
+    tw, th, gap = 410, 300, (70 if multi else 36)
+    total = tw * len(days) + gap * (len(days) - 1)
+    x = (W_ - total) // 2
+    for i, dd in enumerate(days):
+        wd = dd.weekday()
+        band = (36, 110, 200) if wd == 5 else PREF_RED if wd == 6 else (70, 66, 62)
+        tile = Image.new('RGBA', (tw, th), (0, 0, 0, 0))
+        td = ImageDraw.Draw(tile)
+        td.rounded_rectangle([0, 0, tw - 1, th - 1], 34, fill=(255, 253, 248, 255))
+        td.rounded_rectangle([0, 0, tw - 1, 96], 34, fill=band + (255,))
+        td.rectangle([0, 60, tw - 1, 96], fill=band + (255,))
+        td.text((tw // 2, 48), WD[wd] + '曜日', font=font(ROUND, 56), fill=(255, 255, 255, 255), anchor='mm')
+        td.text((tw // 2, 96 + (th - 96) // 2 - 6), '%d/%d' % (dd.month, dd.day),
+                font=font(ROUND, 146), fill=INK + (255,), anchor='mm')
+        shadow(im, tile, (x, y), blur=22, alpha=90, dy=10)
+        if multi and i == 0:
+            outline(d, (x + tw + gap // 2, y + th // 2 - 50), '〜', font(ROUND, 84), (255, 255, 255, 255), 6)
+        x += tw + gap
+    y += th + 34
+    f2 = font(ROUND, 82)
+    tail = (tail or '福岡の子連れおでかけ %d選') % n if '%d' in (tail or '%d') else tail
+    while d.textlength(tail, font=f2) > W_ - 110 and f2.size > 54:
+        f2 = font(ROUND, f2.size - 3)
+    outline(d, (W_ // 2, y), tail, f2, (255, 226, 80, 255), 7)
+    y += f2.size + 36
+    pl = pill(cta or 'スワイプして見てね →', PREF_RED, 38)
+    shadow(im, pl, ((W_ - pl.width) // 2, y))
+    return im.convert('RGB')
+
+
 # ⚠**イベント一覧の実物**に差し替え【2026-09-24ユーザー指示】。
 #   マップの地図画面より、この投稿から実際に飛ぶ先(子連れイベントの一覧)を見せる
 MAPCARD = r'C:\Users\totor\Dropbox\ショート動画用\5.共通素材\マップ操作_静止カード_イベント一覧.png'
@@ -873,7 +936,11 @@ def card(ev, idx, extra=None, days=None, cur=None):
         d.text((txt_x, y), s, font=fb, fill=INK)
         y += rh
     # 出典は**会場/主催者**を優先する。いこーよは集約サイトなので「◯◯(いこーよ掲載)」と書く
-    if ven:
+    # ★補足に `credit` を書いた回はそれを出典にする(2026-12-03)。会場名と主催者が違う回
+    #   (宗像クリスマスマーケット=会場は「くりえいと」、チラシの出どころは宗像市商工会)
+    if ev.get('credit'):
+        srcname = str(ev['credit'])
+    elif ven:
         srcname = ven[0]
     elif ev.get('place'):
         srcname = '%s(%s掲載)' % (ev['place'], ev.get('src', ''))
@@ -896,6 +963,8 @@ def main():
     ap.add_argument('--hook', default='', help='表紙の大見出し(既定「まだ間に合う」)')
     # ⚠**既定で写真を敷く**。--cover を渡し忘れると表紙が上2/3空白のクリーム一色になり、
     #   1枚目のインパクトが消える(2026-09-13に渡し忘れてユーザーに指摘された)
+    ap.add_argument('--cover-style', dest='cover_style', default='date', choices=['date', 'classic'],
+                    help='date=日めくりの札で日付を主役に(2026-12-03〜の既定) / classic=以前の見出し型')
     ap.add_argument('--cover', default=COVER_DEFAULT,
                     help='表紙の背景写真。上から4:5で切るので人混みは下に置く。空文字で写真なし')
     ap.add_argument('--tail', default='福岡の子連れおでかけ %d選',
@@ -976,8 +1045,12 @@ def main():
         badge = TB.make_badge(bw, bh, '福岡', TB.badge_color('福岡'))
     except Exception as ex:
         print('※県バッジを借りられなかったので小さいピルで出す: %s' % type(ex).__name__)
-    pages = [('01_表紙', cover(sub, len(evs), len(evs), a.hook or None, a.cover or None,
-                              a.tail, a.cta or None, badge_img=badge))]
+    if a.cover_style == 'date':
+        pages = [('01_表紙', cover_date(f, t, len(evs), a.hook or None, a.cover or None,
+                                       a.tail, a.cta or None, badge_img=badge))]
+    else:
+        pages = [('01_表紙', cover(sub, len(evs), len(evs), a.hook or None, a.cover or None,
+                                  a.tail, a.cta or None, badge_img=badge))]
     # ★日付タブに出す日の並び【2026-09-17ユーザー要望】
     #   対象期間の全日を並べる。⚠**8日を超える回はタブを出さない**
     #   (細くなって読めず、かえって見づらくなる。参考アカウントも5日だった)

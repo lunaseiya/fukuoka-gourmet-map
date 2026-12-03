@@ -21,7 +21,10 @@ D = os.path.join(HERE, '..', 'data')
 CAND = os.path.join(D, '速報候補.json')
 YOBI = os.path.join(D, '呼び水コメント.json')
 MAX_AHEAD = 550           # これより先(約1年半)は見出しの読み違いが多いので渡さない
-SKIP_RE = re.compile(r'閉店|閉館|営業終了|香港|関東初|横浜|東京|池袋|滋賀|岡山|期間限定|ポップアップ|催事|フェア|展$')
+SKIP_RE = re.compile(r'閉店|閉館|営業終了|香港|関東初|池袋|期間限定|ポップアップ|催事|フェア|展$')
+# 九州の外の地名が見出しにあり、福岡の地名が無いものは渡さない(2026-12-03「広島初出店…南区」を拾った)
+OUT_PREF_RE = re.compile(r'北海道|青森|岩手|宮城|仙台|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈川|横浜|新潟|富山|石川|金沢|福井|山梨|長野|岐阜|静岡|愛知|名古屋|三重|滋賀|京都|大阪|兵庫|神戸|奈良|和歌山|鳥取|島根|岡山|広島|徳島|香川|愛媛|高知')
+FUK_RE = re.compile(r'福岡|博多|天神|北九州|小倉|久留米|糸島|新宮|古賀|香椎|アミュ|マークイズ|キャナル')
 
 
 def jload(p, default):
@@ -57,7 +60,7 @@ def run(quiet=False):
     new, rem, seen = [], [], set()
     for c in cands:
         t = c.get('title', '')
-        if SKIP_RE.search(t):
+        if SKIP_RE.search(t) or (OUT_PREF_RE.search(t) and not FUK_RE.search(t)):
             continue
         when, iso, ev = ow.find_when(t)
         if not iso or not ev:

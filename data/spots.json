@@ -163047,5 +163047,48 @@
   "untilLabel": "12月25日",
   "official": "https://canalcity-event.com/christmas2026/",
   "added": "2026-12-03"
+ },
+ {
+  "id": "hikarinoumi-fukutsu",
+  "name": "ぶどうの樹ふくつ海岸通り 光の海 ホテル&リゾート 波の音",
+  "area": "福間海岸",
+  "city": "福津市",
+  "pref": "福岡県",
+  "genre": "海辺のコテージ(宿)",
+  "lat": 33.773148,
+  "lng": 130.471527,
+  "address": "福岡県福津市西福間4丁目10-10",
+  "visited": null,
+  "with": "family",
+  "category": "onsen",
+  "wish": true,
+  "kids": {
+   "stroller": null,
+   "diaper": null,
+   "tatami": null,
+   "kidsChair": null,
+   "kidsMenu": null,
+   "serveMin": null,
+   "noise": null
+  },
+  "points": [
+   "砂浜の目の前に建つ一棟ずつのコテージ(全8室)",
+   "ウッドデッキに滑り台とBBQグリル(公式の客室説明・棟による)",
+   "キッチン付き",
+   "⚠ 未訪問のため設備・料金は未確認(行ったら更新します)"
+  ],
+  "memo": "行ってみたい宿として登録。福間海岸の砂浜に面した一棟ずつのコテージで、ウッドデッキに滑り台がある棟があります。当方は未訪問で、設備や料金は未確認です。",
+  "verdict": "未訪問の宿。福間海岸の砂浜に面したコテージ(全8室)。公式の客室説明ではウッドデッキに滑り台・BBQグリル、室内にキッチン。棟ごとに設備が違うので、予約前に公式で確認してください。",
+  "video": {
+   "youtube": null,
+   "tiktok": null,
+   "instagram": null
+  },
+  "thumb": null,
+  "photos": null,
+  "source": "公式予約ページ・じゃらん(2026-12-05確認)",
+  "added": "2026-12-05",
+  "stay": true,
+  "booking": "https://www.jalan.net/yad346357/"
  }
 ]

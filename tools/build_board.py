@@ -221,7 +221,7 @@ def schedule():
 def main():
     data = dict(built=NOW.strftime('%Y-%m-%d %H:%M'), today=TODAY.isoformat(), closings=closings(), openings=openings(),
                 flashes=flashes(), patrol=patrol(), hotels=hotels(), schedule=schedule(),
-                kako=jl('過去今未来_候補.json', []))
+                kako=jl('過去今未来_候補.json', []), mada=jl('まだ決まってない話_題材.json', []))
     data['pipeline'], data['unregistered'] = pipeline()
     # 撮影リスト(data/撮影リスト.json)。ユーザーが「撮りに行く」と決めたもの。撮るもの・現地で聞くことを手で書く(2026-11-22)
     data['shotlist'] = [dict(e, left=(iso(e['limit']) - TODAY).days if iso(e.get('limit', '')) else None)

@@ -163103,5 +163103,309 @@
   "added": "2026-12-05",
   "stay": true,
   "booking": "https://www.jalan.net/yad346357/"
+ },
+ {
+  "id": "misonoya-youme-beppu",
+  "name": "味噌乃家 ゆめタウン別府店",
+  "area": "別府(楠町・ゆめタウン別府1F)",
+  "city": "別府市",
+  "pref": "大分県",
+  "genre": "味噌ラーメン",
+  "lat": 33.276281,
+  "lng": 131.50795,
+  "address": "大分県別府市楠町382-7 ゆめタウン別府1F",
+  "visited": "2026-12-08",
+  "with": "family",
+  "kids": {
+   "stroller": null,
+   "diaper": null,
+   "tatami": null,
+   "kidsChair": null,
+   "kidsMenu": true,
+   "serveMin": null,
+   "noise": null,
+   "kidsPlate": true,
+   "sofa": true
+  },
+  "verdict": "2026-12-08訪問(家族)。食べたもの: 味噌ラーメン・旨辛味噌ラーメン。ゆめタウン別府1Fの味噌ラーメンの店。⭐お子様セットあり(お子様ラーメン+白ご飯+唐揚げ+お菓子かアイス・店頭メニューの表記)。⭐子供用の器・フォーク・スプーン・コップを出してくれた。⭐ソファのテーブル席あり。旨辛味噌は辛さを3段階から選べる。ほかにゆず塩ラーメン・豚丼・餃子・唐揚げ。水はセルフ。おむつ替え・授乳は3Fの「赤ちゃんの部屋」へ(ゆめタウン別府の設備)。",
+  "video": {
+   "youtube": null,
+   "tiktok": null,
+   "instagram": null
+  },
+  "wish": false,
+  "in": "spd7472685b2",
+  "added": "2026-12-09",
+  "points": [
+   "お子様セットあり",
+   "子供用の器・スプーン・コップあり",
+   "ソファのテーブル席あり",
+   "辛さは3段階から選べる(旨辛味噌)",
+   "おむつ替え・授乳は館内3Fの赤ちゃんの部屋"
+  ],
+  "memo": "ゆめタウン別府1Fの味噌ラーメンの店。お子様セットがあり、子供用の器も出してくれる。ソファのテーブル席あり(2026-12-08訪問)。",
+  "meals": [
+   {
+    "date": "2026-12-08",
+    "items": [
+     "味噌ラーメン",
+     "旨辛味噌ラーメン"
+    ],
+    "src": "映像+店頭メニュー"
+   }
+  ],
+  "web": "https://www.izumi.jp/tenpo/beppu/shop",
+  "photos": [
+   "misonoya-youme-beppu_01_店頭の看板.jpg",
+   "misonoya-youme-beppu_02_旨辛味噌ラーメン.jpg",
+   "misonoya-youme-beppu_03_味噌ラーメン.jpg",
+   "misonoya-youme-beppu_04_子供用のコップ.jpg",
+   "misonoya-youme-beppu_05_ソファ席.jpg",
+   "misonoya-youme-beppu_06_テーブル席.jpg",
+   "misonoya-youme-beppu_07_店頭のメニュー.jpg"
+  ],
+  "thumb": "misonoya-youme-beppu.jpg",
+  "tabelog": "https://tabelog.com/oita/A4402/A440202/44007828/"
+ },
+ {
+  "id": "lodge-kiyokawa",
+  "name": "里の旅リゾート ロッジきよかわ",
+  "area": "清川(奥岳川のほとり)",
+  "city": "豊後大野市",
+  "pref": "大分県",
+  "genre": "ツリーハウスの宿・川辺のサウナ",
+  "lat": 32.96328,
+  "lng": 131.52072,
+  "address": "大分県豊後大野市清川町宇田枝158",
+  "visited": "2026-12-08",
+  "with": "family",
+  "kids": {
+   "stroller": null,
+   "diaper": null,
+   "tatami": null,
+   "kidsChair": true,
+   "kidsMenu": null,
+   "serveMin": null,
+   "noise": null,
+   "kidsPlate": true,
+   "kidsSpace": true
+  },
+  "verdict": "2026-12-08泊(家族・PRで宿泊)。食べたもの: 夕食=鉄板で焼く牛肉・鶏肉・野菜とご飯、朝食=しえまんじゅう(餡なしの酒まんじゅう)・スクランブルエッグ・ソーセージ・サラダ。⭐三角屋根のツリー型ハウスに泊まれる(小さな階段を上って入る・布団2組・子供は添い寝・冷暖房あり・軒下にハンモック)。⭐4歳以下は無料(1家族2名まで・公式)。⭐目の前の川を水風呂にするサウナ(テントサウナ=貸切・なばサウナ=共同、要予約・1枠2時間)。⭐食堂に子供椅子・子供用の器、管理棟にベビーベッドと絵本・ボードゲーム。夜は焚き火(マシュマロを焼けた)。⚠ツリー型ハウスはシャワー・トイレが別棟の共同、部屋にタオルなし(持参)。⚠お風呂はない。⚠子供用の食事メニューはない(公式)。共同キッチンに電子レンジ。チェックイン15:00〜20:00、アウト10:00。",
+  "video": {
+   "youtube": null,
+   "tiktok": null,
+   "instagram": null
+  },
+  "wish": false,
+  "category": "onsen",
+  "stay": true,
+  "dayUse": true,
+  "added": "2026-12-09",
+  "web": "https://lodge-kiyokawa.jp/",
+  "points": [
+   "三角屋根のツリー型ハウスに泊まれる",
+   "4歳以下は無料(1家族2名まで)",
+   "川が水風呂のサウナ(テント・小屋)",
+   "食堂に子供椅子・管理棟にベビーベッドと絵本",
+   "夜は焚き火",
+   "⚠ シャワー・トイレは別棟の共同",
+   "⚠ お風呂なし・タオルは持参",
+   "⚠ 子供用の食事メニューなし"
+  ],
+  "memo": "川のほとりで三角屋根のツリー型ハウスに泊まれる宿。4歳以下は無料(1家族2名まで)で、目の前の川を水風呂にするサウナがある。シャワー・トイレは別棟の共同。",
+  "meals": [
+   {
+    "date": "2026-12-08",
+    "items": [
+     "夕食: 鉄板焼き(牛肉・鶏肉・野菜)とご飯"
+    ],
+    "src": "映像"
+   },
+   {
+    "date": "2026-12-09",
+    "items": [
+     "朝食: しえまんじゅう・スクランブルエッグ・ソーセージ・サラダ"
+    ],
+    "src": "映像+公式の朝食の説明"
+   }
+  ],
+  "photos": [
+   "lodge-kiyokawa_01_ツリーハウス外観.jpg",
+   "lodge-kiyokawa_02_ツリーハウスの並び.jpg",
+   "lodge-kiyokawa_03_部屋の中.jpg",
+   "lodge-kiyokawa_04_軒下のハンモック.jpg",
+   "lodge-kiyokawa_05_川べりのテントサウナ.jpg",
+   "lodge-kiyokawa_06_テントサウナの中.jpg",
+   "lodge-kiyokawa_07_目の前の川.jpg",
+   "lodge-kiyokawa_08_夕食の肉と野菜.jpg",
+   "lodge-kiyokawa_09_朝食.jpg",
+   "lodge-kiyokawa_10_食堂の子供椅子.jpg",
+   "lodge-kiyokawa_11_ベビーベッド.jpg",
+   "lodge-kiyokawa_12_絵本とボードゲーム.jpg",
+   "lodge-kiyokawa_13_焚き火の広場.jpg",
+   "lodge-kiyokawa_14_共同のトイレ.jpg",
+   "lodge-kiyokawa_15_共同キッチン.jpg",
+   "lodge-kiyokawa_16_シャワー棟.jpg"
+  ],
+  "thumb": "lodge-kiyokawa.jpg",
+  "booking": "https://www.jalan.net/yad365995/"
+ },
+ {
+  "id": "michinoeki-kiyokawa",
+  "name": "道の駅きよかわ",
+  "area": "清川",
+  "city": "豊後大野市",
+  "pref": "大分県",
+  "genre": "道の駅",
+  "lat": 32.97118,
+  "lng": 131.5173,
+  "visited": "2026-12-09",
+  "with": "family",
+  "kids": {
+   "stroller": null,
+   "diaper": true,
+   "tatami": null,
+   "kidsChair": null,
+   "kidsMenu": null,
+   "serveMin": null,
+   "noise": null
+  },
+  "verdict": "2026-12-09訪問(家族)。ロッジきよかわから車で5分ほどの道の駅。直売所「夢市場」に桃のお菓子・スイーツや地元のおもちが並ぶ。ピンクの鳥居と桃の絵馬、顔出しパネル、神楽の大きな像がある。⭐多目的トイレにおむつ替えシート(扉の表示で確認)。",
+  "video": {
+   "youtube": null,
+   "tiktok": null,
+   "instagram": null
+  },
+  "wish": false,
+  "category": "play",
+  "added": "2026-12-09",
+  "points": [
+   "多目的トイレにおむつ替えシート",
+   "桃のお菓子・スイーツの直売所",
+   "顔出しパネル・ピンクの鳥居"
+  ],
+  "memo": "桃のお菓子が並ぶ直売所「夢市場」のある道の駅。多目的トイレにおむつ替えシートあり。ロッジきよかわから車で5分ほど。",
+  "photos": [
+   "michinoeki-kiyokawa_01_外観.jpg",
+   "michinoeki-kiyokawa_02_夢市場の入口.jpg",
+   "michinoeki-kiyokawa_05_桃のスイーツ.jpg",
+   "michinoeki-kiyokawa_06_多目的トイレ.jpg"
+  ],
+  "thumb": "michinoeki-kiyokawa.jpg"
+ },
+ {
+  "id": "inazumi-cave",
+  "name": "稲積水中鍾乳洞",
+  "area": "三重町",
+  "city": "豊後大野市",
+  "pref": "大分県",
+  "genre": "鍾乳洞・昭和レトロの展示",
+  "lat": 32.90002,
+  "lng": 131.54337,
+  "visited": "2026-12-09",
+  "with": "family",
+  "kids": {
+   "stroller": null,
+   "diaper": true,
+   "tatami": null,
+   "kidsChair": null,
+   "kidsMenu": null,
+   "serveMin": null,
+   "noise": null,
+   "kidsSpace": true
+  },
+  "verdict": "2026-12-09訪問(家族)。水に沈んだ鍾乳洞の中を歩ける。入口と奥は青くライトアップされ、水面が青く光る。洞内なので雨の日でも歩ける。⭐洞窟のほかに、昭和の町並みを再現した「昭和の町通り」(昔の映画ポスター・駄菓子屋・赤い公衆電話・恐竜の像)や水中洞ミュージアム、池のアヒル、鐘つき堂など、園内だけで半日すごせる。⭐マット敷きのキッズの部屋、トイレにベビーベッドあり。入場券 大人1,500円・中学高校生1,200円・4歳〜小学生900円(2026-12-09 券売機の表示)。⚠洞内は足元が濡れていて階段が多い。",
+  "video": {
+   "youtube": null,
+   "tiktok": null,
+   "instagram": null
+  },
+  "wish": false,
+  "category": "play",
+  "added": "2026-12-09",
+  "ages": [
+   "toddler",
+   "kids"
+  ],
+  "ages_src": "manual",
+  "points": [
+   "青く光る水中の鍾乳洞を歩ける",
+   "昭和の町通りなど洞窟以外も見どころ多数",
+   "マット敷きのキッズの部屋",
+   "トイレにベビーベッド",
+   "雨の日でもOK",
+   "⚠ 洞内は濡れた階段が多い"
+  ],
+  "memo": "水に沈んだ鍾乳洞を歩けて、青くライトアップされた水面が見どころ。昭和の町並みの展示やキッズの部屋もあり、園内で半日すごせる。",
+  "photos": [
+   "inazumi-cave_01_入口.jpg",
+   "inazumi-cave_02_青く光る水面.jpg",
+   "inazumi-cave_03_青い水の淵.jpg",
+   "inazumi-cave_04_洞内の天井.jpg",
+   "inazumi-cave_05_底なしの淵.jpg",
+   "inazumi-cave_06_昭和の町通り.jpg",
+   "inazumi-cave_07_昔の駄菓子屋.jpg",
+   "inazumi-cave_08_キッズの部屋.jpg",
+   "inazumi-cave_09_ベビーベッドのあるトイレ.jpg",
+   "inazumi-cave_10_園内マップ.jpg",
+   "inazumi-cave_11_券売機.jpg"
+  ],
+  "thumb": "inazumi-cave.jpg",
+  "asoview": "https://www.asoview.com/base/156331/"
+ },
+ {
+  "id": "hotomeki-yamada-sa",
+  "name": "朝倉ほとめき食堂(山田SA上り)",
+  "area": "山田サービスエリア(大分道・上り)",
+  "city": "朝倉市",
+  "pref": "福岡県",
+  "genre": "サービスエリアの食堂",
+  "lat": 33.37376,
+  "lng": 130.75441,
+  "visited": "2026-12-09",
+  "with": "family",
+  "kids": {
+   "stroller": null,
+   "diaper": null,
+   "tatami": null,
+   "kidsChair": true,
+   "kidsMenu": null,
+   "serveMin": null,
+   "noise": null
+  },
+  "verdict": "2026-12-09訪問(家族・大分からの帰り)。食べたもの: ラーメン、かつ丼とうどんのセット、雑炊のセット。大分自動車道 山田サービスエリア(上り線)の食堂。⭐子供椅子あり(座面にクッションのある木の椅子)。",
+  "video": {
+   "youtube": null,
+   "tiktok": null,
+   "instagram": null
+  },
+  "wish": false,
+  "added": "2026-12-09",
+  "points": [
+   "子供椅子あり",
+   "高速の帰りに寄れる(大分道 上り)"
+  ],
+  "memo": "大分道の山田サービスエリア(上り線)の食堂。子供椅子があり、ラーメン・丼・うどんのセットがそろう。",
+  "meals": [
+   {
+    "date": "2026-12-09",
+    "items": [
+     "ラーメン",
+     "かつ丼とうどんのセット",
+     "雑炊のセット"
+    ],
+    "src": "映像(品名は見たまま・レシートなし)"
+   }
+  ],
+  "photos": [
+   "hotomeki-yamada-sa_01_のれん.jpg",
+   "hotomeki-yamada-sa_02_ラーメン.jpg",
+   "hotomeki-yamada-sa_03_かつ丼とうどんのセット.jpg",
+   "hotomeki-yamada-sa_04_雑炊のセット.jpg",
+   "hotomeki-yamada-sa_05_子供椅子.jpg",
+   "hotomeki-yamada-sa_06_食品サンプル.jpg"
+  ],
+  "thumb": "hotomeki-yamada-sa.jpg",
+  "tabelog": "https://tabelog.com/fukuoka/A4008/A400803/40039791/"
  }
 ]

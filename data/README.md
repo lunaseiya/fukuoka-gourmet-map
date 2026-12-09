@@ -40,6 +40,7 @@
 | `ages` | string[] \| 省略可 | 向いている年齢(2026-10-01追加)。`"baby"`=乳幼児(0〜2歳) / `"toddler"`=幼児(3〜6歳) / `"kids"`=小人(小学生)。**根拠があるものだけ**。マップのバッジと「年齢」絞り込み(選んだ区分を全部満たす所)・詳細ページの「向いている年齢」に出る | `["baby","toddler","kids"]` |
 | `photos` | string[](省略可) | ギャラリー写真のファイル名(`map/photos/` 内、幅1080)。詳細カードに横スワイプで出る | `["tsubuku-park_01_園内.jpg"]` |
 | `photoCredits` | object[](省略可) | **自分で撮っていない写真**(ウィキメディア・コモンズ等のCCライセンス写真)を `thumb`/`photos` に使ったときの出典。`{author, lic, url(ファイルページ), licurl}` の配列。カードに「📷 写真: 作者 / ライセンス」が出る(2026-10-12追加)。**他人のSNS投稿や自治体サイト(All rights reserved)の写真は載せない**。自分で撮った写真に差し替えたらこの項目ごと消す | `[{"author":"Peka","lic":"CC BY-SA 4.0","url":"https://commons.wikimedia.org/wiki/File:Kurume_Tsubuku_Park.jpg","licurl":"https://creativecommons.org/licenses/by-sa/4.0"}]` |
+| `meals` | object[](省略可) | **食べた内容の記録**(2026-12-09追加・外食した店は必ず書く。取材の記録=経費の説明用)。`{date, items[], src}` の配列。`src` は品名の根拠(`"レシート"` / `"店頭メニュー"` / `"映像"`)。再訪したら追記。マップの画面には出ない(見せる文は `verdict` の頭に「食べたもの: …」と書く) | `[{"date":"2026-12-08","items":["味噌ラーメン","旨辛味噌ラーメン"],"src":"店頭メニュー"}]` |
 | `ages_src` | string(省略可) | `"manual"`=実際に行って付けた(自動付与で上書きしない) / `"auto"`=tools/assign_ages.py が説明文・ジャンルから付与 | `"manual"` |
 
 ### kids オブジェクト

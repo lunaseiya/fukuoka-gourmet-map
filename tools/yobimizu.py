@@ -70,6 +70,11 @@ def main():
     if '--no-news' not in sys.argv:
         sys.stdout.flush()
         subprocess.run([sys.executable, '-X', 'utf8', os.path.join(os.path.dirname(__file__), 'news_watch.py')])
+    # 開店閉店.com(福岡)。チェーン店・テナント単位の開店/閉店。1日1回だけ取りに行く(2026-12-10 ユーザー確定)
+    #   出力の「○ 採用」「× 除外: 理由」は、新着があった回の報告でユーザーにそのまま伝える(除外も理由つきで告知する決まり)
+    if '--no-news' not in sys.argv:
+        sys.stdout.flush()
+        subprocess.run([sys.executable, '-X', 'utf8', os.path.join(os.path.dirname(__file__), 'kaiten_watch.py'), '--daily'])
     # 撮影ボード(ユーザー専用の非公開ページ)を作り直す。Claude は同じファイルを Artifact で publish し直す
     sys.stdout.flush()
     subprocess.run([sys.executable, '-X', 'utf8', os.path.join(os.path.dirname(__file__), 'build_board.py')])

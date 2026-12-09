@@ -1,0 +1,1306 @@
+{
+ "last_run": "2026-12-10",
+ "items": {
+  "https://kaiten-heiten.com/smaak-by-jacob-jan-boerma-hakata/": {
+   "title": "【開店】SMAAK by Jacob Jan Boerma 博多",
+   "event": "開店",
+   "name": "SMAAK by Jacob Jan Boerma 博多",
+   "cats": [
+    "カフェ・レストラン",
+    "飲食店"
+   ],
+   "when": "2026年12月10日",
+   "when_iso": "2026-12-10",
+   "address": "福岡県福岡市博多区博多駅中央街1-1 JR博多シティ「シティダイニングくうてん」9階",
+   "city": "福岡市博多区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/smaak-by-jacob-jan-boerma-hakata/",
+   "verdict": "採用",
+   "reason": "福岡市周辺のカフェ・レストラン"
+  },
+  "https://kaiten-heiten.com/sakanatonabenomise-kakou/": {
+   "title": "【開店】魚ト鍋の店 囲",
+   "event": "開店",
+   "name": "魚ト鍋の店 囲",
+   "cats": [
+    "居酒屋",
+    "飲食店"
+   ],
+   "when": "2026年12月9日",
+   "when_iso": "2026-12-09",
+   "address": "福岡県北九州市小倉北区京町2-6-8",
+   "city": "北九州市小倉北区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/sakanatonabenomise-kakou/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(北九州市小倉北区)"
+  },
+  "https://kaiten-heiten.com/fukuoka-daihatsu-kurumechuo/": {
+   "title": "【開店】福岡ダイハツ久留米中央店",
+   "event": "開店",
+   "name": "福岡ダイハツ久留米中央店",
+   "cats": [
+    "自動車・販売・買取・修理",
+    "車・不動産"
+   ],
+   "when": "2026年12月9日",
+   "when_iso": "2026-12-09",
+   "address": "福岡県久留米市東櫛原町1144番地5",
+   "city": "久留米市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/fukuoka-daihatsu-kurumechuo/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(久留米市)"
+  },
+  "https://kaiten-heiten.com/pomunoki-am-nokata/": {
+   "title": "【開店】ポムの樹 イオンモール直方",
+   "event": "開店",
+   "name": "ポムの樹 イオンモール直方",
+   "cats": [
+    "オムレツ・オムライス",
+    "飲食店"
+   ],
+   "when": "2026年12月9日",
+   "when_iso": "2026-12-09",
+   "address": "福岡県直方市湯野原2丁目1-1 イオンモール直方 1F",
+   "city": "直方市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/pomunoki-am-nokata/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(直方市)"
+  },
+  "https://kaiten-heiten.com/tochikuken-kokuraminami-ic/": {
+   "title": "【開店】東筑軒 小倉南インター店",
+   "event": "開店",
+   "name": "東筑軒 小倉南インター店",
+   "cats": [
+    "そば・うどん店",
+    "弁当・おむすび",
+    "飲食店"
+   ],
+   "when": "2026年12月8日",
+   "when_iso": "2026-12-08",
+   "address": "福岡県北九州市小倉南区高津尾522-8",
+   "city": "北九州市小倉南区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/tochikuken-kokuraminami-ic/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(北九州市小倉南区)"
+  },
+  "https://kaiten-heiten.com/awatonamalumtowatashi/": {
+   "title": "【開店】泡と生ラムとわたし。",
+   "event": "開店",
+   "name": "泡と生ラムとわたし。",
+   "cats": [
+    "ジンギスカン",
+    "飲食店"
+   ],
+   "when": "2026年12月7日",
+   "when_iso": "2026-12-07",
+   "address": "福岡県福岡市中央区赤坂1-5-21 1F",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/awatonamalumtowatashi/",
+   "verdict": "採用",
+   "reason": "福岡市周辺のジンギスカン"
+  },
+  "https://kaiten-heiten.com/gyukaku-s-markis-fukuoka-momochi/": {
+   "title": "【開店】牛角焼肉食堂 マークイズ福岡ももち店",
+   "event": "開店",
+   "name": "牛角焼肉食堂 マークイズ福岡ももち店",
+   "cats": [
+    "焼肉・ホルモン",
+    "飲食店"
+   ],
+   "when": "2026年12月7日",
+   "when_iso": "2026-12-07",
+   "address": "福岡県福岡市中央区地行浜2-2-1 MARK IS 福岡ももち3F",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/gyukaku-s-markis-fukuoka-momochi/",
+   "verdict": "採用",
+   "reason": "福岡市周辺の焼肉・ホルモン"
+  },
+  "https://kaiten-heiten.com/yougokufukuma-kokuraekimae/": {
+   "title": "【開店】楊國福麻辣烫 小倉駅前店",
+   "event": "開店",
+   "name": "楊國福麻辣烫 小倉駅前店",
+   "cats": [
+    "ラーメン・ちゃんぽん",
+    "飲食店"
+   ],
+   "when": "2026年12月6日",
+   "when_iso": "2026-12-06",
+   "address": "福岡県北九州市小倉北区京町2-1-7",
+   "city": "北九州市小倉北区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/yougokufukuma-kokuraekimae/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(北九州市小倉北区)"
+  },
+  "https://kaiten-heiten.com/helly-hansen-canalcity-hakata/": {
+   "title": "【開店】HELLY HANSEN キャナルシティ博多",
+   "event": "開店",
+   "name": "HELLY HANSEN キャナルシティ博多",
+   "cats": [
+    "小売店",
+    "洋服"
+   ],
+   "when": "2026年12月5日",
+   "when_iso": "2026-12-05",
+   "address": "福岡県福岡市博多区住吉1-2-22　キャナルシティ博多3F センターウォーク",
+   "city": "福岡市博多区",
+   "first": true,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/helly-hansen-canalcity-hakata/",
+   "verdict": "採用",
+   "reason": "「初出店」などの記載あり(公式で要確認)"
+  },
+  "https://kaiten-heiten.com/bontemps-tagawa/": {
+   "title": "【開店】BONTEMPS 田川店",
+   "event": "開店",
+   "name": "BONTEMPS 田川店",
+   "cats": [
+    "ドーナツ・ベーグル",
+    "飲食店"
+   ],
+   "when": "2026年12月4日",
+   "when_iso": "2026-12-04",
+   "address": "福岡県田川市伊田4861-1",
+   "city": "田川市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/bontemps-tagawa/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(田川市)"
+  },
+  "https://kaiten-heiten.com/tochikuken-tenjin-sp/": {
+   "title": "【開店】東筑軒 天神ストリートパーク店",
+   "event": "開店",
+   "name": "東筑軒 天神ストリートパーク店",
+   "cats": [
+    "弁当・おむすび",
+    "飲食店"
+   ],
+   "when": "2026年12月4日",
+   "when_iso": "2026-12-04",
+   "address": "福岡県福岡市中央区那の津1-7-5",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/tochikuken-tenjin-sp/",
+   "verdict": "採用",
+   "reason": "福岡市周辺の弁当・おむすび"
+  },
+  "https://kaiten-heiten.com/onyasai-kurumekamitsu-bypass/": {
+   "title": "【閉店】しゃぶしゃぶ温野菜 久留米上津バイパス店",
+   "event": "閉店",
+   "name": "しゃぶしゃぶ温野菜 久留米上津バイパス店",
+   "cats": [
+    "しゃぶしゃぶ",
+    "飲食店"
+   ],
+   "when": "2026年10月12日",
+   "when_iso": "2026-10-12",
+   "address": "福岡県久留米市野伏間1丁目7-26",
+   "city": "久留米市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/onyasai-kurumekamitsu-bypass/",
+   "verdict": "除外",
+   "reason": "もう閉店している(2026年10月12日)"
+  },
+  "https://kaiten-heiten.com/caferob-okawa/": {
+   "title": "【閉店】CafeRob大川店",
+   "event": "閉店",
+   "name": "CafeRob大川店",
+   "cats": [
+    "カフェ・レストラン",
+    "飲食店"
+   ],
+   "when": "2026年11月30日",
+   "when_iso": "2026-11-30",
+   "address": "福岡県大川市上巻字野口430-1",
+   "city": "大川市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/caferob-okawa/",
+   "verdict": "除外",
+   "reason": "もう閉店している(2026年11月30日)"
+  },
+  "https://kaiten-heiten.com/homerun-kurosaki/": {
+   "title": "【閉店】ホームラン 黒崎本店",
+   "event": "閉店",
+   "name": "ホームラン 黒崎本店",
+   "cats": [
+    "定食・食堂",
+    "飲食店"
+   ],
+   "when": "2026年11月28日",
+   "when_iso": "2026-11-28",
+   "address": "福岡県北九州市八幡西区熊手2-4-15",
+   "city": "北九州市八幡西区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/homerun-kurosaki/",
+   "verdict": "除外",
+   "reason": "もう閉店している(2026年11月28日)"
+  },
+  "https://kaiten-heiten.com/fc-shimamura-okawa/": {
+   "title": "【開店】ファッションセンターしまむら 大川店",
+   "event": "開店",
+   "name": "ファッションセンターしまむら 大川店",
+   "cats": [
+    "小売店",
+    "洋服"
+   ],
+   "when": "2026年12月2日",
+   "when_iso": "2026-12-02",
+   "address": "福岡県大川市大字上巻366番地",
+   "city": "大川市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/fc-shimamura-okawa/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(大川市)"
+  },
+  "https://kaiten-heiten.com/shimamura-fukuoka-tenjin/": {
+   "title": "【開店】しまむらFUKUOKA TENJIN",
+   "event": "開店",
+   "name": "しまむらFUKUOKA TENJIN",
+   "cats": [
+    "小売店",
+    "洋服"
+   ],
+   "when": "2026年12月2日",
+   "when_iso": "2026-12-02",
+   "address": "福岡県福岡市中央区大名1丁目15-1",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/shimamura-fukuoka-tenjin/",
+   "verdict": "採用",
+   "reason": "福岡市周辺の小売店"
+  },
+  "https://kaiten-heiten.com/sakanasozai-kiwami/": {
+   "title": "【開店】魚惣菜きわみ",
+   "event": "開店",
+   "name": "魚惣菜きわみ",
+   "cats": [
+    "惣菜・デリカテッセン",
+    "飲食店"
+   ],
+   "when": "2026年12月2日",
+   "when_iso": "2026-12-02",
+   "address": "福岡県福岡市中央区天神1-4-1 大丸福岡天神店",
+   "city": "福岡市中央区",
+   "first": true,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/sakanasozai-kiwami/",
+   "verdict": "採用",
+   "reason": "「初出店」などの記載あり(公式で要確認)"
+  },
+  "https://kaiten-heiten.com/hakata-warayakisakaba-suu/": {
+   "title": "【開店】博多 藁焼き酒場すぅ。",
+   "event": "開店",
+   "name": "博多 藁焼き酒場すぅ。",
+   "cats": [
+    "居酒屋",
+    "飲食店"
+   ],
+   "when": "2026年12月1日",
+   "when_iso": "2026-12-01",
+   "address": "福岡県福岡市博多区下呉服町5-26",
+   "city": "福岡市博多区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/hakata-warayakisakaba-suu/",
+   "verdict": "採用",
+   "reason": "福岡市周辺の居酒屋"
+  },
+  "https://kaiten-heiten.com/steakhouse-88jr-am-chikushino/": {
+   "title": "【閉店】ステーキハウス88Jr. イオンモール筑紫野店",
+   "event": "閉店",
+   "name": "ステーキハウス88Jr. イオンモール筑紫野店",
+   "cats": [
+    "ステーキ・ハンバーグ",
+    "飲食店"
+   ],
+   "when": "2024年1月31日",
+   "when_iso": "2024-01-31",
+   "address": "福岡県筑紫野市立明寺434-1 イオンモール筑紫野 1F",
+   "city": "筑紫野市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/steakhouse-88jr-am-chikushino/",
+   "verdict": "除外",
+   "reason": "もう閉店している(2024年1月31日)"
+  },
+  "https://kaiten-heiten.com/us-bowl-kurume/": {
+   "title": "【閉店】ユーズボウル久留米店",
+   "event": "閉店",
+   "name": "ユーズボウル久留米店",
+   "cats": [
+    "スポーツ",
+    "ボウリング場"
+   ],
+   "when": "2024年3月31日",
+   "when_iso": "2024-03-31",
+   "address": "福岡県久留米市東櫛原町1110",
+   "city": "久留米市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/us-bowl-kurume/",
+   "verdict": "除外",
+   "reason": "もう閉店している(2024年3月31日)"
+  },
+  "https://kaiten-heiten.com/kirara-daizenji-qqq/": {
+   "title": "【開店】kirara大善寺QQQ店",
+   "event": "開店",
+   "name": "kirara大善寺QQQ店",
+   "cats": [
+    "パンケーキ・クレープ",
+    "飲食店"
+   ],
+   "when": "2026年12月1日",
+   "when_iso": "2026-12-01",
+   "address": "福岡県久留米市大善寺町宮本1048-1 QQQ KURUME内",
+   "city": "久留米市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/kirara-daizenji-qqq/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(久留米市)"
+  },
+  "https://kaiten-heiten.com/lashinbang-hakata-marui/": {
+   "title": "【開店】らしんばん博多マルイ店",
+   "event": "開店",
+   "name": "らしんばん博多マルイ店",
+   "cats": [
+    "アニメ・キャラクターグッズ",
+    "小売店"
+   ],
+   "when": "2024年2月3日",
+   "when_iso": "2024-02-03",
+   "address": "福岡県福岡市博多区博多駅中央街9-1　博多マルイ7階",
+   "city": "福岡市博多区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/lashinbang-hakata-marui/",
+   "verdict": "除外",
+   "reason": "開店から1か月以上たっている(2024年2月3日)"
+  },
+  "https://kaiten-heiten.com/tsukune-standard/": {
+   "title": "【閉店】ツクネスタンダード",
+   "event": "閉店",
+   "name": "ツクネスタンダード",
+   "cats": [
+    "居酒屋",
+    "飲食店"
+   ],
+   "when": "2026年11月30日",
+   "when_iso": "2026-11-30",
+   "address": "福岡県福岡市中央区大名1丁目3−39 養巴ビル 1F",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/tsukune-standard/",
+   "verdict": "除外",
+   "reason": "もう閉店している(2026年11月30日)"
+  },
+  "https://kaiten-heiten.com/cosmos-saburomaru/": {
+   "title": "【開店】ディスカウントドラッグコスモス 三郎丸店",
+   "event": "開店",
+   "name": "ディスカウントドラッグコスモス 三郎丸店",
+   "cats": [
+    "ドラッグストア・調剤薬局",
+    "小売店"
+   ],
+   "when": "2026年12月12日",
+   "when_iso": "2026-12-12",
+   "address": "福岡県北九州市小倉北区三郎丸1丁目1−11",
+   "city": "北九州市小倉北区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/cosmos-saburomaru/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(北九州市小倉北区)"
+  },
+  "https://kaiten-heiten.com/cosmos-nabeyama/": {
+   "title": "【開店】ディスカウントドラッグコスモス 鍋山店",
+   "event": "開店",
+   "name": "ディスカウントドラッグコスモス 鍋山店",
+   "cats": [
+    "ドラッグストア・調剤薬局",
+    "小売店"
+   ],
+   "when": "2026年12月5日",
+   "when_iso": "2026-12-05",
+   "address": "福岡県中間市鍋山町14-25",
+   "city": "中間市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/cosmos-nabeyama/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(中間市)"
+  },
+  "https://kaiten-heiten.com/tokunagaya-daimyo/": {
+   "title": "【開店】博多もつ鍋 徳永屋 大名店",
+   "event": "開店",
+   "name": "博多もつ鍋 徳永屋 大名店",
+   "cats": [
+    "鍋・すきやき",
+    "飲食店"
+   ],
+   "when": "2026年11月28日",
+   "when_iso": "2026-11-28",
+   "address": "福岡県福岡市中央区大名1-9-4 イニシアイオ大名 1F",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/tokunagaya-daimyo/",
+   "verdict": "採用",
+   "reason": "福岡市周辺の鍋・すきやき"
+  },
+  "https://kaiten-heiten.com/oohori-sushihotori/": {
+   "title": "【開店】大濠 鮨ほとり",
+   "event": "開店",
+   "name": "大濠 鮨ほとり",
+   "cats": [
+    "寿司",
+    "飲食店"
+   ],
+   "when": "2026年11月28日",
+   "when_iso": "2026-11-28",
+   "address": "福岡県福岡市中央区黒門4-43 ブラン・スタイル大濠パーク 2F",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/oohori-sushihotori/",
+   "verdict": "採用",
+   "reason": "福岡市周辺の寿司"
+  },
+  "https://kaiten-heiten.com/yakitori-tsukasa-tsufuku/": {
+   "title": "【開店】久留米焼鳥つかさ 津福店",
+   "event": "開店",
+   "name": "久留米焼鳥つかさ 津福店",
+   "cats": [
+    "居酒屋",
+    "飲食店",
+    "鳥料理・焼鳥・からあげ"
+   ],
+   "when": "2026年11月27日",
+   "when_iso": "2026-11-27",
+   "address": "福岡県久留米市津福本町495-13",
+   "city": "久留米市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/yakitori-tsukasa-tsufuku/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(久留米市)"
+  },
+  "https://kaiten-heiten.com/tesla-kitakyushu/": {
+   "title": "【開店】テスラ北九州",
+   "event": "開店",
+   "name": "テスラ北九州",
+   "cats": [
+    "自動車・販売・買取・修理",
+    "車・不動産"
+   ],
+   "when": "2026年11月27日",
+   "when_iso": "2026-11-27",
+   "address": "福岡県北九州市八幡東区東田4-1-1 THE OUTLETS KITAKYUSHU 1319区画",
+   "city": "北九州市八幡東区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/tesla-kitakyushu/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(北九州市八幡東区)"
+  },
+  "https://kaiten-heiten.com/motsunabe-tashu-kuten-hakata/": {
+   "title": "【開店】もつ鍋田しゅう くうてん博多店",
+   "event": "開店",
+   "name": "もつ鍋田しゅう くうてん博多店",
+   "cats": [
+    "鍋・すきやき",
+    "飲食店"
+   ],
+   "when": "2026年11月27日",
+   "when_iso": "2026-11-27",
+   "address": "福岡県福岡市博多区博多駅中央街1-1 アミュプラザ博多 10F",
+   "city": "福岡市博多区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/motsunabe-tashu-kuten-hakata/",
+   "verdict": "採用",
+   "reason": "福岡市周辺の鍋・すきやき"
+  },
+  "https://kaiten-heiten.com/sakanaya-side/": {
+   "title": "【開店】Sakanaya Side （サカナヤサイド）",
+   "event": "開店",
+   "name": "Sakanaya Side （サカナヤサイド）",
+   "cats": [
+    "惣菜・デリカテッセン",
+    "飲食店"
+   ],
+   "when": "2024年2月1日",
+   "when_iso": "2024-02-01",
+   "address": "福岡県鞍手郡鞍手町中山2263-30",
+   "city": "鞍手郡鞍手町",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/sakanaya-side/",
+   "verdict": "除外",
+   "reason": "開店から1か月以上たっている(2024年2月1日)"
+  },
+  "https://kaiten-heiten.com/burgerking-3goshingu/": {
+   "title": "【開店】バーガーキング® 3号新宮店",
+   "event": "開店",
+   "name": "バーガーキング® 3号新宮店",
+   "cats": [
+    "ハンバーガー",
+    "飲食店"
+   ],
+   "when": "2026年11月27日",
+   "when_iso": "2026-11-27",
+   "address": "福岡県糟屋郡新宮町三代西2-6-3",
+   "city": "糟屋郡新宮町",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/burgerking-3goshingu/",
+   "verdict": "採用",
+   "reason": "福岡市周辺のハンバーガー"
+  },
+  "https://kaiten-heiten.com/kfc-at-kurumehigashikushihara/": {
+   "title": "【開店】ケンタッキーフライドチキン イオンタウン久留米東櫛原店",
+   "event": "開店",
+   "name": "ケンタッキーフライドチキン イオンタウン久留米東櫛原店",
+   "cats": [
+    "ファーストフード",
+    "飲食店"
+   ],
+   "when": "2026年11月26日",
+   "when_iso": "2026-11-26",
+   "address": "福岡県久留米市東櫛原町1110-1",
+   "city": "久留米市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/kfc-at-kurumehigashikushihara/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(久留米市)"
+  },
+  "https://kaiten-heiten.com/mcdonalds-kurumekushihara/": {
+   "title": "【開店】マクドナルド 久留米櫛原店",
+   "event": "開店",
+   "name": "マクドナルド 久留米櫛原店",
+   "cats": [
+    "ハンバーガー",
+    "飲食店"
+   ],
+   "when": "2026年11月26日",
+   "when_iso": "2026-11-26",
+   "address": "福岡県久留米市東櫛原町1110-1",
+   "city": "久留米市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/mcdonalds-kurumekushihara/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(久留米市)"
+  },
+  "https://kaiten-heiten.com/hakata-number-shot/": {
+   "title": "【開店】博多 NUMBER SHOT",
+   "event": "開店",
+   "name": "博多 NUMBER SHOT",
+   "cats": [
+    "バー・バル・ダイニング",
+    "飲食店"
+   ],
+   "when": "2026年11月25日",
+   "when_iso": "2026-11-25",
+   "address": "福岡県福岡市博多区博多駅中央街1-1 マイング横丁M106号",
+   "city": "福岡市博多区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/hakata-number-shot/",
+   "verdict": "採用",
+   "reason": "福岡市周辺のバー・バル・ダイニング"
+  },
+  "https://kaiten-heiten.com/shinyamen-ataru/": {
+   "title": "【閉店】深夜麺食堂 中る",
+   "event": "閉店",
+   "name": "深夜麺食堂 中る",
+   "cats": [
+    "ラーメン・ちゃんぽん",
+    "飲食店"
+   ],
+   "when": "2026年11月22日",
+   "when_iso": "2026-11-22",
+   "address": "福岡県久留米市東町37-4",
+   "city": "久留米市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/shinyamen-ataru/",
+   "verdict": "除外",
+   "reason": "もう閉店している(2026年11月22日)"
+  },
+  "https://kaiten-heiten.com/yudetaro-tagawa/": {
+   "title": "【開店】ゆで太郎 田川店 (もつ次郎 併設店)",
+   "event": "開店",
+   "name": "ゆで太郎 田川店 (もつ次郎 併設店)",
+   "cats": [
+    "そば・うどん店",
+    "飲食店"
+   ],
+   "when": "2026年11月25日",
+   "when_iso": "2026-11-25",
+   "address": "福岡県田川市川宮1336-2",
+   "city": "田川市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/yudetaro-tagawa/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(田川市)"
+  },
+  "https://kaiten-heiten.com/onikutowatashi-daimyoriki/": {
+   "title": "【開店】お肉と私 大名リキ",
+   "event": "開店",
+   "name": "お肉と私 大名リキ",
+   "cats": [
+    "居酒屋",
+    "飲食店"
+   ],
+   "when": "2026年11月24日",
+   "when_iso": "2026-11-24",
+   "address": "福岡県福岡市中央区大名1-6-13 バルビゾン95 2F",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/onikutowatashi-daimyoriki/",
+   "verdict": "採用",
+   "reason": "福岡市周辺の居酒屋"
+  },
+  "https://kaiten-heiten.com/toratoriya-fukuokatenjin/": {
+   "title": "【開店】炭火焼鳥と土鍋めし TORA鶏YA 福岡天神店",
+   "event": "開店",
+   "name": "炭火焼鳥と土鍋めし TORA鶏YA 福岡天神店",
+   "cats": [
+    "飲食店",
+    "鳥料理・焼鳥・からあげ"
+   ],
+   "when": "2026年11月24日",
+   "when_iso": "2026-11-24",
+   "address": "福岡県福岡市中央区大名1-13-25 DAIMYO-113 6F",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/toratoriya-fukuokatenjin/",
+   "verdict": "採用",
+   "reason": "福岡市周辺の飲食店"
+  },
+  "https://kaiten-heiten.com/tankaichiba-ichibankan/": {
+   "title": "【開店】旦過市場いちばん館",
+   "event": "開店",
+   "name": "旦過市場いちばん館",
+   "cats": [
+    "商店街・市場",
+    "車・不動産"
+   ],
+   "when": "2026年11月24日",
+   "when_iso": "2026-11-24",
+   "address": "福岡県北九州市小倉北区魚町4丁目4−4",
+   "city": "北九州市小倉北区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/tankaichiba-ichibankan/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(北九州市小倉北区)"
+  },
+  "https://kaiten-heiten.com/sc-trial-ukiha/": {
+   "title": "【開店】スーパーセンタートライアルうきは店",
+   "event": "開店",
+   "name": "スーパーセンタートライアルうきは店",
+   "cats": [
+    "スーパーストア",
+    "小売店"
+   ],
+   "when": "2026年11月25日",
+   "when_iso": "2026-11-25",
+   "address": "福岡県うきは市吉井町生葉1096番地3",
+   "city": "うきは市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/sc-trial-ukiha/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(うきは市)"
+  },
+  "https://kaiten-heiten.com/genduke-yakuineki/": {
+   "title": "【開店】焼肉冷麺 源助 薬院駅店",
+   "event": "開店",
+   "name": "焼肉冷麺 源助 薬院駅店",
+   "cats": [
+    "焼肉・ホルモン",
+    "飲食店"
+   ],
+   "when": "2026年11月24日",
+   "when_iso": "2026-11-24",
+   "address": "福岡県福岡市中央区白金1丁目21-15 薬院ロイヤルビル3F",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/genduke-yakuineki/",
+   "verdict": "採用",
+   "reason": "福岡市周辺の焼肉・ホルモン"
+  },
+  "https://kaiten-heiten.com/joyfull-express-yt-kurume/": {
+   "title": "【開店】JOYFULL EXPRESS（ジョイフルエクスプレス）ゆめタウン久留米店",
+   "event": "開店",
+   "name": "JOYFULL EXPRESS（ジョイフルエクスプレス）ゆめタウン久留米店",
+   "cats": [
+    "ファミレス",
+    "飲食店"
+   ],
+   "when": "2026年11月24日",
+   "when_iso": "2026-11-24",
+   "address": "福岡県久留米市新合川1丁目2−1 ゆめタウン久留米2Fフードコート内",
+   "city": "久留米市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/joyfull-express-yt-kurume/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(久留米市)"
+  },
+  "https://kaiten-heiten.com/atsuyoshi-roppommatsu/": {
+   "title": "【開店】肉そば あつよし 六本松店",
+   "event": "開店",
+   "name": "肉そば あつよし 六本松店",
+   "cats": [
+    "そば・うどん店",
+    "飲食店"
+   ],
+   "when": "2026年11月12日",
+   "when_iso": "2026-11-12",
+   "address": "福岡県福岡市中央区六本松2丁目6-6 HILLTOP BUILDING 1F",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/atsuyoshi-roppommatsu/",
+   "verdict": "採用",
+   "reason": "福岡市周辺のそば・うどん店"
+  },
+  "https://kaiten-heiten.com/goldwin-fukuoka/": {
+   "title": "【開店】Goldwin Fukuoka（ゴールドウイン 福岡）",
+   "event": "開店",
+   "name": "Goldwin Fukuoka（ゴールドウイン 福岡）",
+   "cats": [
+    "小売店",
+    "洋服"
+   ],
+   "when": "2026年11月21日",
+   "when_iso": "2026-11-21",
+   "address": "福岡県福岡市中央区天神1丁目10-10 天神ビジネスセンターⅡ1F 区画③",
+   "city": "福岡市中央区",
+   "first": true,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/goldwin-fukuoka/",
+   "verdict": "採用",
+   "reason": "「初出店」などの記載あり(公式で要確認)"
+  },
+  "https://kaiten-heiten.com/gogocurry-ds-ym-nagainumaru/": {
+   "title": "【開店】ゴーゴーカレーデリスタンドゆめマート永犬丸店",
+   "event": "開店",
+   "name": "ゴーゴーカレーデリスタンドゆめマート永犬丸店",
+   "cats": [
+    "カレー店",
+    "飲食店"
+   ],
+   "when": "2026年11月20日",
+   "when_iso": "2026-11-20",
+   "address": "福岡県北九州市八幡西区八枝1-2-7　ゆめマート永犬丸駐車場内",
+   "city": "北九州市八幡西区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/gogocurry-ds-ym-nagainumaru/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(北九州市八幡西区)"
+  },
+  "https://kaiten-heiten.com/toroten-tenjindori/": {
+   "title": "【開店】トロ壱 天神西通り",
+   "event": "開店",
+   "name": "トロ壱 天神西通り",
+   "cats": [
+    "居酒屋",
+    "飲食店"
+   ],
+   "when": "2026年11月20日",
+   "when_iso": "2026-11-20",
+   "address": "福岡県福岡市中央区今泉1丁目19番21号 信長今泉ビル2F・3F",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/toroten-tenjindori/",
+   "verdict": "採用",
+   "reason": "福岡市周辺の居酒屋"
+  },
+  "https://kaiten-heiten.com/gusto-am-fukuoka/": {
+   "title": "【開店】ガスト イオンモール福岡店",
+   "event": "開店",
+   "name": "ガスト イオンモール福岡店",
+   "cats": [
+    "ファミレス",
+    "飲食店"
+   ],
+   "when": "2026年11月20日",
+   "when_iso": "2026-11-20",
+   "address": "福岡県糟屋郡粕屋町大字酒殿字老ノ木192-1",
+   "city": "糟屋郡粕屋町",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/gusto-am-fukuoka/",
+   "verdict": "採用",
+   "reason": "福岡市周辺のファミレス"
+  },
+  "https://kaiten-heiten.com/31ice-at-kurumehigashikushihara-sc/": {
+   "title": "【開店】サーティワンアイスクリーム イオンタウン久留米東櫛原SC店",
+   "event": "開店",
+   "name": "サーティワンアイスクリーム イオンタウン久留米東櫛原SC店",
+   "cats": [
+    "アイスクリーム・かき氷",
+    "飲食店"
+   ],
+   "when": "2026年11月19日",
+   "when_iso": "2026-11-19",
+   "address": "福岡県久留米市東櫛原町1110",
+   "city": "久留米市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/31ice-at-kurumehigashikushihara-sc/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(久留米市)"
+  },
+  "https://kaiten-heiten.com/mv-higashikushihara/": {
+   "title": "【開店】マックスバリュ東櫛原店",
+   "event": "開店",
+   "name": "マックスバリュ東櫛原店",
+   "cats": [
+    "スーパーストア",
+    "小売店"
+   ],
+   "when": "2026年11月19日",
+   "when_iso": "2026-11-19",
+   "address": "福岡県久留米市東櫛原町1110-1",
+   "city": "久留米市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/mv-higashikushihara/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(久留米市)"
+  },
+  "https://kaiten-heiten.com/aeontown-kurumekushihara-sc/": {
+   "title": "【開店】イオンタウン久留米東櫛原ショッピングセンター",
+   "event": "開店",
+   "name": "イオンタウン久留米東櫛原ショッピングセンター",
+   "cats": [
+    "商業ビル・施設",
+    "車・不動産"
+   ],
+   "when": "2026年11月19日",
+   "when_iso": "2026-11-19",
+   "address": "福岡県久留米市東櫛原町1110-1",
+   "city": "久留米市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/aeontown-kurumekushihara-sc/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(久留米市)"
+  },
+  "https://kaiten-heiten.com/mcdonalds-shimosoneekiminamiguchi/": {
+   "title": "【開店】マクドナルド 下曽根駅南口店",
+   "event": "開店",
+   "name": "マクドナルド 下曽根駅南口店",
+   "cats": [
+    "ハンバーガー",
+    "飲食店"
+   ],
+   "when": "2026年11月18日",
+   "when_iso": "2026-11-18",
+   "address": "福岡県北九州市小倉南区下曽根新町11-7",
+   "city": "北九州市小倉南区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/mcdonalds-shimosoneekiminamiguchi/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(北九州市小倉南区)"
+  },
+  "https://kaiten-heiten.com/teppan-rikaen/": {
+   "title": "【開店】鉄板焼 利花苑",
+   "event": "開店",
+   "name": "鉄板焼 利花苑",
+   "cats": [
+    "鉄板・炉ばた焼き",
+    "飲食店"
+   ],
+   "when": "2026年11月18日",
+   "when_iso": "2026-11-18",
+   "address": "福岡県福岡市博多区中洲4-7-13 3F",
+   "city": "福岡市博多区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/teppan-rikaen/",
+   "verdict": "採用",
+   "reason": "福岡市周辺の鉄板・炉ばた焼き"
+  },
+  "https://kaiten-heiten.com/gong-cha-am-fukutsu/": {
+   "title": "【開店】ゴンチャ(Gong cha) イオンモール福津店",
+   "event": "開店",
+   "name": "ゴンチャ(Gong cha) イオンモール福津店",
+   "cats": [
+    "お茶・紅茶・中国茶",
+    "飲食店"
+   ],
+   "when": "2026年11月17日",
+   "when_iso": "2026-11-17",
+   "address": "福岡県福津市日蒔野6-16-1　イオンモール福津1F",
+   "city": "福津市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/gong-cha-am-fukutsu/",
+   "verdict": "採用",
+   "reason": "福岡市周辺のお茶・紅茶・中国茶"
+  },
+  "https://kaiten-heiten.com/urakegomusu/": {
+   "title": "【開店】裏けごむす",
+   "event": "開店",
+   "name": "裏けごむす",
+   "cats": [
+    "居酒屋",
+    "飲食店"
+   ],
+   "when": "2026年11月16日",
+   "when_iso": "2026-11-16",
+   "address": "福岡県福岡市中央区渡辺通5丁目15 シティパレス南天神Part1",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/urakegomusu/",
+   "verdict": "採用",
+   "reason": "福岡市周辺の居酒屋"
+  },
+  "https://kaiten-heiten.com/zaiton-hakata-bt/": {
+   "title": "【開店】博多地鶏醤油らーめん・油そば ざいとん 博多バスターミナル店",
+   "event": "開店",
+   "name": "博多地鶏醤油らーめん・油そば ざいとん 博多バスターミナル店",
+   "cats": [
+    "ラーメン・ちゃんぽん",
+    "飲食店"
+   ],
+   "when": "2026年11月16日",
+   "when_iso": "2026-11-16",
+   "address": "福岡県福岡市博多区博多駅中央街2-1 博多バスターミナル1F",
+   "city": "福岡市博多区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/zaiton-hakata-bt/",
+   "verdict": "採用",
+   "reason": "福岡市周辺のラーメン・ちゃんぽん"
+  },
+  "https://kaiten-heiten.com/motsunabe-ootomi/": {
+   "title": "【開店】もつ鍋 大富",
+   "event": "開店",
+   "name": "もつ鍋 大富",
+   "cats": [
+    "鍋・すきやき",
+    "飲食店"
+   ],
+   "when": "2026年11月14日",
+   "when_iso": "2026-11-14",
+   "address": "福岡県福岡市中央区薬院2-13-20 栄ビル薬院 1F",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/motsunabe-ootomi/",
+   "verdict": "採用",
+   "reason": "福岡市周辺の鍋・すきやき"
+  },
+  "https://kaiten-heiten.com/restaurant-saku/": {
+   "title": "【開店】restaurant SAKU",
+   "event": "開店",
+   "name": "restaurant SAKU",
+   "cats": [
+    "フレンチ",
+    "飲食店"
+   ],
+   "when": "2026年11月13日",
+   "when_iso": "2026-11-13",
+   "address": "福岡県福岡市中央区舞鶴3-2-11 1F",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/restaurant-saku/",
+   "verdict": "採用",
+   "reason": "福岡市周辺のフレンチ"
+  },
+  "https://kaiten-heiten.com/workman-colors-torius-hisayama/": {
+   "title": "【開店】Workman Colors トリアス久山店",
+   "event": "開店",
+   "name": "Workman Colors トリアス久山店",
+   "cats": [
+    "小売店",
+    "洋服"
+   ],
+   "when": "2026年11月13日",
+   "when_iso": "2026-11-13",
+   "address": "福岡県糟屋郡久山町山田1238-1",
+   "city": "糟屋郡久山町",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/workman-colors-torius-hisayama/",
+   "verdict": "採用",
+   "reason": "福岡市周辺の小売店"
+  },
+  "https://kaiten-heiten.com/yakiniku-west-jr-kurume/": {
+   "title": "【開店】焼肉ウエスト Jr. ジュニア 久留米店",
+   "event": "開店",
+   "name": "焼肉ウエスト Jr. ジュニア 久留米店",
+   "cats": [
+    "焼肉・ホルモン",
+    "飲食店"
+   ],
+   "when": "2026年11月13日",
+   "when_iso": "2026-11-13",
+   "address": "福岡県久留米市新合川1丁目4−34",
+   "city": "久留米市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/yakiniku-west-jr-kurume/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(久留米市)"
+  },
+  "https://kaiten-heiten.com/tenposbusters-fukuokaiiduka/": {
+   "title": "【開店】テンポス福岡飯塚店",
+   "event": "開店",
+   "name": "テンポス福岡飯塚店",
+   "cats": [
+    "キッチン・厨房用品",
+    "小売店"
+   ],
+   "when": "2026年11月9日",
+   "when_iso": "2026-11-09",
+   "address": "福岡県飯塚市目尾678",
+   "city": "飯塚市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/tenposbusters-fukuokaiiduka/",
+   "verdict": "除外",
+   "reason": "開店から1か月以上たっている(2026年11月9日)"
+  },
+  "https://kaiten-heiten.com/%e3%80%90%e9%96%8b%e5%ba%97%e3%80%91play-shop-of-chuchu/": {
+   "title": "【開店】play shop of CHUCHU",
+   "event": "開店",
+   "name": "play shop of CHUCHU",
+   "cats": [
+    "洋菓子",
+    "飲食店"
+   ],
+   "when": "2026年11月8日",
+   "when_iso": "2026-11-08",
+   "address": "福岡県久留米市六ツ門町7−52 久留米ザ・ミッドタワ 106",
+   "city": "久留米市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/%e3%80%90%e9%96%8b%e5%ba%97%e3%80%91play-shop-of-chuchu/",
+   "verdict": "除外",
+   "reason": "開店から1か月以上たっている(2026年11月8日)"
+  },
+  "https://kaiten-heiten.com/cosmos-kawasakiyakubamae/": {
+   "title": "【開店】ディスカウントドラッグコスモス 川崎役場前店",
+   "event": "開店",
+   "name": "ディスカウントドラッグコスモス 川崎役場前店",
+   "cats": [
+    "ドラッグストア・調剤薬局",
+    "小売店"
+   ],
+   "when": "2026年11月21日",
+   "when_iso": "2026-11-21",
+   "address": "福岡県田川郡川崎町川崎1056‐1",
+   "city": "田川郡川崎町",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/cosmos-kawasakiyakubamae/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(田川郡川崎町)"
+  },
+  "https://kaiten-heiten.com/tomarintt/": {
+   "title": "【開店】とまりん卓球場",
+   "event": "開店",
+   "name": "とまりん卓球場",
+   "cats": [
+    "2026-11-27",
+    "スポーツ",
+    "卓球"
+   ],
+   "when": "2026年11月7日",
+   "when_iso": "2026-11-07",
+   "address": "福岡県太宰府市通古賀5丁目14−20 藤丸ビル 3階",
+   "city": "太宰府市",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/tomarintt/",
+   "verdict": "除外",
+   "reason": "開店から1か月以上たっている(2026年11月7日)"
+  },
+  "https://kaiten-heiten.com/toreca-room-fukuokatenjin/": {
+   "title": "【開店】TORECA ROOM 福岡天神店",
+   "event": "開店",
+   "name": "TORECA ROOM 福岡天神店",
+   "cats": [
+    "サービス",
+    "買取・質屋"
+   ],
+   "when": "2026年11月7日",
+   "when_iso": "2026-11-07",
+   "address": "福岡県福岡市中央区渡辺通5丁目24-30 東カン福岡第一ビル 509号室",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/toreca-room-fukuokatenjin/",
+   "verdict": "除外",
+   "reason": "開店から1か月以上たっている(2026年11月7日)"
+  },
+  "https://kaiten-heiten.com/daidai-nakasukawabata/": {
+   "title": "【開店】博多水炊き専門 橙 中洲川端店",
+   "event": "開店",
+   "name": "博多水炊き専門 橙 中洲川端店",
+   "cats": [
+    "鍋・すきやき",
+    "飲食店"
+   ],
+   "when": "2026年11月2日",
+   "when_iso": "2026-11-02",
+   "address": "福岡県福岡市博多区店屋町5-4",
+   "city": "福岡市博多区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/daidai-nakasukawabata/",
+   "verdict": "除外",
+   "reason": "開店から1か月以上たっている(2026年11月2日)"
+  },
+  "https://kaiten-heiten.com/kfc-mizuho-paypay-dome-fukuoka/": {
+   "title": "【閉店】ケンタッキーフライドチキンみずほPayPayドーム福岡店",
+   "event": "閉店",
+   "name": "ケンタッキーフライドチキンみずほPayPayドーム福岡店",
+   "cats": [
+    "ファーストフード",
+    "飲食店"
+   ],
+   "when": "2026年10月28日",
+   "when_iso": "2026-10-28",
+   "address": "福岡県福岡市中央区地行浜2丁目2-2 福岡ドーム",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/kfc-mizuho-paypay-dome-fukuoka/",
+   "verdict": "除外",
+   "reason": "もう閉店している(2026年10月28日)"
+  },
+  "https://kaiten-heiten.com/miyabian-hakataekimae/": {
+   "title": "【開店】炉端 海鮮 原子焼き 雅庵-miyabian- 博多駅前店",
+   "event": "開店",
+   "name": "炉端 海鮮 原子焼き 雅庵-miyabian- 博多駅前店",
+   "cats": [
+    "居酒屋",
+    "飲食店"
+   ],
+   "when": "2026年11月1日",
+   "when_iso": "2026-11-01",
+   "address": "福岡県福岡市博多区博多駅前2-3-14 マルイト博多ビル 5F",
+   "city": "福岡市博多区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/miyabian-hakataekimae/",
+   "verdict": "除外",
+   "reason": "開店から1か月以上たっている(2026年11月1日)"
+  },
+  "https://kaiten-heiten.com/cosmos-mishimazaki/": {
+   "title": "【開店】ディスカウントドラッグコスモス 御島崎店",
+   "event": "開店",
+   "name": "ディスカウントドラッグコスモス 御島崎店",
+   "cats": [
+    "2026-12-01",
+    "ドラッグストア・調剤薬局",
+    "小売店"
+   ],
+   "when": "2024年2月10日",
+   "when_iso": "2024-02-10",
+   "address": "福岡県福岡市東区御島崎2丁目2−37",
+   "city": "福岡市東区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/cosmos-mishimazaki/",
+   "verdict": "除外",
+   "reason": "開店から1か月以上たっている(2024年2月10日)"
+  },
+  "https://kaiten-heiten.com/unagi-naruse-watanabedori/": {
+   "title": "【開店】鰻の成瀬 渡辺通店",
+   "event": "開店",
+   "name": "鰻の成瀬 渡辺通店",
+   "cats": [
+    "2026-12-01",
+    "うなぎ・あなご",
+    "飲食店"
+   ],
+   "when": "2024年2月3日",
+   "when_iso": "2024-02-03",
+   "address": "福岡県福岡市中央区渡辺通3-1-16 アビターレエクセラ1F",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/unagi-naruse-watanabedori/",
+   "verdict": "除外",
+   "reason": "開店から1か月以上たっている(2024年2月3日)"
+  },
+  "https://kaiten-heiten.com/hakata-shunka/": {
+   "title": "【閉店】博多 鍋焼きちゃんぽん 旬花",
+   "event": "閉店",
+   "name": "博多 鍋焼きちゃんぽん 旬花",
+   "cats": [
+    "鍋・すきやき",
+    "飲食店"
+   ],
+   "when": "2026年10月25日",
+   "when_iso": "2026-10-25",
+   "address": "福岡県福岡市中央区舞鶴1丁目8−40 天神ビーンズビル 1F",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/hakata-shunka/",
+   "verdict": "除外",
+   "reason": "もう閉店している(2026年10月25日)"
+  },
+  "https://kaiten-heiten.com/tachibana-tenjin/": {
+   "title": "【開店】出汁と鮨 橘 天神",
+   "event": "開店",
+   "name": "出汁と鮨 橘 天神",
+   "cats": [
+    "寿司",
+    "飲食店"
+   ],
+   "when": "2026年11月1日",
+   "when_iso": "2026-11-01",
+   "address": "福岡県福岡市中央区大名2-1-57 CSビル 7F",
+   "city": "福岡市中央区",
+   "first": true,
+   "found": "2026-12-10",
+   "url": "https://kaiten-heiten.com/tachibana-tenjin/",
+   "verdict": "除外",
+   "reason": "開店から1か月以上たっている(2026年11月1日)"
+  }
+ }
+}

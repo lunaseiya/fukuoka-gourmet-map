@@ -138,21 +138,52 @@ def from_prtimes():
 # 事業者のお知らせページを直接見る(2026-12-10 ユーザー確定)。清流公園 南端エリアの発表(福岡地所 12/10)を
 # 報道より先に拾えなかった。11/12 の第一報もここに出ていた。商業・ホテル・イベントの札だけ拾う
 # (物流・住宅・オフィス・会社情報・その他は題材にしない。不祥事の説明や投資法人の話も入るため)
-CORP_NEWS = [('福岡地所', 'https://www.fukuokajisho.com/news/', r'商業|ホテル|イベント')]
+def _fj(x):      # 福岡地所: 札が 商業・ホテル・イベント のものだけ(物流・住宅・オフィス・会社情報・その他は題材にしない)
+    for href, day, body in re.findall(r'<a href="([^"]+)">\s*<time[^>]*datetime="([\d-]+)"[^>]*>.*?</time>(.*?)</a>', x, re.S):
+        m = re.search(r'__txt">(.*?)</p>', body, re.S)
+        if m and re.search(r'商業|ホテル|イベント', ' '.join(re.findall(r'__label[^>]*>([^<]+)<', body))):
+            yield href, day, m.group(1)
+
+
+def _nishitetsu(x):   # 西鉄: トップの新着(リリースPDF)。札は無いので語で採点に任せる
+    for day, href, t in re.findall(r'entrydate="([\d/]+)".*?<a href="([^"]+)".*?news_tx">(.*?)</span>', x, re.S):
+        yield 'https://www.nishitetsu.co.jp' + href, day.replace('/', '-'), t
+
+
+def _jrk(x):      # JR九州: 新着情報。題の頭に【福岡】【長崎】と県名が付く(他県は採点側で落ちる)
+    for href, day, t in re.findall(r'<a href="([^"]+)" class="link"[^>]*>\s*<div class="inner"><time datetime="([\d-]+)">.*?<div class="text">(.*?)<(?:img|/div)', x, re.S):
+        yield ('https://www.jrkyushu.co.jp' + href if href.startswith('/') else href), day, t
+
+
+def _mitsui(x):   # 三井不動産: 全国のリリース。福岡・九州の語が題に無いものは採点で落ちる
+    for y, mo, d, href, t in re.findall(r'list__date">(\d+)年(\d+)月(\d+)日</p>.*?<a href="([^"]+)" class="p-news-release-list__detail">\s*<span[^>]*>(.*?)</span>', x, re.S):
+        yield 'https://www.mitsuifudosan.co.jp' + href, '%s-%02d-%02d' % (y, int(mo), int(d)), t
+
+
+# (会社, URL, 読み方, 採点用に題の前へ足す語)。福岡地所・西鉄は福岡の会社なので「福岡」を足す。JR九州・三井は題に地名があるものだけ
+CORP_NEWS = [('福岡地所', 'https://www.fukuokajisho.com/news/', _fj, '福岡地所 福岡 '),
+             ('西鉄', 'https://www.nishitetsu.co.jp/ja/', _nishitetsu, '西鉄 福岡 '),
+             ('JR九州', 'https://www.jrkyushu.co.jp/news/', _jrk, ''),
+             ('三井不動産', 'https://www.mitsuifudosan.co.jp/corporate/news/%d/' % datetime.date.today().year, _mitsui, '')]
 
 
 def from_corp_news():
     out = []
     lim = (datetime.date.today() - datetime.timedelta(days=2)).isoformat()
-    for corp, url, keep in CORP_NEWS:
-        x = ow.fetch(url) or ''
-        for href, day, body in re.findall(r'<a href="([^"]+)">\s*<time[^>]*datetime="([\d-]+)"[^>]*>.*?</time>(.*?)</a>', x, re.S):
-            labels = ' '.join(re.findall(r'__label[^>]*>([^<]+)<', body))
-            m = re.search(r'__txt">(.*?)</p>', body, re.S)
-            if not m or day < lim or not re.search(keep, labels):
-                continue
-            title = re.sub(r'\s+', ' ', html.unescape(m.group(1))).strip()
-            out.append(dict(src='公式:' + corp, title=title, corp=corp, url=href, at=day + ' 00:00', text=corp + ' 福岡 ' + title))
+    for corp, url, parse, pre in CORP_NEWS:
+        try:
+            x = ow.fetch(url) or ''
+            n = 0
+            for href, day, t in parse(x):
+                n += 1
+                if day < lim:
+                    continue
+                title = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t))).strip()
+                out.append(dict(src='公式:' + corp, title=title, corp=corp, url=href, at=day + ' 00:00', text=pre + title))
+            if not n:
+                print('  ※公式:%s のお知らせが読めなかった(ページの作りが変わった?)' % corp)
+        except Exception as e:
+            print('  ※公式:%s 取得エラー %s' % (corp, e))
     return out
 
 

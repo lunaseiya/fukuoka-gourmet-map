@@ -135,6 +135,27 @@ def from_prtimes():
     return out
 
 
+# 事業者のお知らせページを直接見る(2026-12-10 ユーザー確定)。清流公園 南端エリアの発表(福岡地所 12/10)を
+# 報道より先に拾えなかった。11/12 の第一報もここに出ていた。商業・ホテル・イベントの札だけ拾う
+# (物流・住宅・オフィス・会社情報・その他は題材にしない。不祥事の説明や投資法人の話も入るため)
+CORP_NEWS = [('福岡地所', 'https://www.fukuokajisho.com/news/', r'商業|ホテル|イベント')]
+
+
+def from_corp_news():
+    out = []
+    lim = (datetime.date.today() - datetime.timedelta(days=2)).isoformat()
+    for corp, url, keep in CORP_NEWS:
+        x = ow.fetch(url) or ''
+        for href, day, body in re.findall(r'<a href="([^"]+)">\s*<time[^>]*datetime="([\d-]+)"[^>]*>.*?</time>(.*?)</a>', x, re.S):
+            labels = ' '.join(re.findall(r'__label[^>]*>([^<]+)<', body))
+            m = re.search(r'__txt">(.*?)</p>', body, re.S)
+            if not m or day < lim or not re.search(keep, labels):
+                continue
+            title = re.sub(r'\s+', ' ', html.unescape(m.group(1))).strip()
+            out.append(dict(src='公式:' + corp, title=title, corp=corp, url=href, at=day + ' 00:00', text=corp + ' 福岡 ' + title))
+    return out
+
+
 def from_gnews():
     out = []
     for q in GNEWS_Q:
@@ -204,7 +225,7 @@ def main():
     seen = set(jload(SEEN, []))
     log = jload(LOG, [])
     rows, keys = [], set()
-    for e in from_prtimes() + from_gnews():
+    for e in from_corp_news() + from_prtimes() + from_gnews():
         key = re.sub(r'\W', '', e['title'])[:30]
         if key in keys:
             continue

@@ -310,8 +310,10 @@ def cover_date(f, t, n, hook=None, photo=None, tail=None, cta=None, badge_img=No
         td.rounded_rectangle([0, 0, tw - 1, 96], 34, fill=band + (255,))
         td.rectangle([0, 60, tw - 1, 96], fill=band + (255,))
         td.text((tw // 2, 48), WD[wd] + '曜日', font=font(ROUND, 56), fill=(255, 255, 255, 255), anchor='mm')
-        td.text((tw // 2, 96 + (th - 96) // 2 - 6), '%d/%d' % (dd.month, dd.day),
-                font=font(ROUND, 146), fill=INK + (255,), anchor='mm')
+        dtx = '%d/%d' % (dd.month, dd.day); fdt = font(ROUND, 146)
+        while td.textlength(dtx, font=fdt) > tw - 44 and fdt.size > 80:
+            fdt = font(ROUND, fdt.size - 4)
+        td.text((tw // 2, 96 + (th - 96) // 2 - 6), dtx, font=fdt, fill=INK + (255,), anchor='mm')
         shadow(im, tile, (x, y), blur=22, alpha=90, dy=10)
         if multi and i == 0:
             outline(d, (x + tw + gap // 2, y + th // 2 - 50), '〜', font(ROUND, 84), (255, 255, 255, 255), 6)
@@ -846,6 +848,9 @@ def card(ev, idx, extra=None, days=None, cur=None):
         rows.append(('日程', txt))
     if ev.get('time'):
         rows.append(('時間', re.sub(r'\s+', ' ', ev['time'])[:30]))
+    if ev.get('reserve'):
+        # ★予約が要る回は、落とされない位置(時間のすぐ下)に赤で出す。文は補足JSONの reserve_card(短い版)→ reserve の順
+        rows.append(('予約', '要予約 ' + (ev.get('reserve_card') or ev['reserve'])[:22]))
     # ⚠「いこーよ」「県公式」は**集約サイト名**なので会場欄に出してはいけない(2026-09-13に踏んだ)。
     #   会場が取れていなければ市区で代える
     AGG = ('いこーよ', '県公式')
@@ -908,12 +913,13 @@ def card(ev, idx, extra=None, days=None, cur=None):
             if cy + need > lim:
                 print('    ※%s: 右列に「%s」以降が入らず省いた' % (ev.get('title', '')[:16], ic))
                 break
-            lab = rounded((84, 36), 10, (238, 230, 226, 255))
-            ImageDraw.Draw(lab).text((42, 18), ic, font=fl, fill=PREF_RED + (255,), anchor='mm')
+            hot = ic == '予約'
+            lab = rounded((84, 36), 10, (PREF_RED + (255,)) if hot else (238, 230, 226, 255))
+            ImageDraw.Draw(lab).text((42, 18), ic, font=fl, fill=(255, 255, 255, 255) if hot else PREF_RED + (255,), anchor='mm')
             im.alpha_composite(lab, (sx, cy))
             cy += 42
             for ln in vl:
-                d.text((sx + 4, cy), ln, font=fv, fill=INK); cy += 40
+                d.text((sx + 4, cy), ln, font=fv, fill=PREF_RED if hot else INK, stroke_width=1 if hot else 0, stroke_fill=PREF_RED); cy += 40
             cy += 10
         y = max(pbot + 16, cy)
         rows = []
@@ -923,9 +929,10 @@ def card(ev, idx, extra=None, days=None, cur=None):
               % (ev.get('title', '')[:16], len(rows) - fit,
                  '/'.join(r[0] for r in rows[fit:])))
     for ic, tx in rows[:fit]:
-        lab = rounded((lab_w, 42), 10, (238, 230, 226, 255))
+        hot = ic == '予約'
+        lab = rounded((lab_w, 42), 10, (PREF_RED + (255,)) if hot else (238, 230, 226, 255))
         ImageDraw.Draw(lab).text((lab_w // 2, 21), ic, font=fl,
-                                 fill=PREF_RED + (255,), anchor='mm')
+                                 fill=(255, 255, 255, 255) if hot else PREF_RED + (255,), anchor='mm')
         im.alpha_composite(lab, (lab_x, y - 1))
         # ⚠狭い列に入り切らない値は**1行に収まる長さで切る**(はみ出して memo に重なるため)
         s = deemoji(tx)
@@ -933,7 +940,7 @@ def card(ev, idx, extra=None, days=None, cur=None):
             s = s[:-1]
         if s != deemoji(tx) and len(s) > 2:
             s = s[:-1] + '…'
-        d.text((txt_x, y), s, font=fb, fill=INK)
+        d.text((txt_x, y), s, font=fb, fill=PREF_RED if hot else INK, stroke_width=1 if hot else 0, stroke_fill=PREF_RED)
         y += rh
     # 出典は**会場/主催者**を優先する。いこーよは集約サイトなので「◯◯(いこーよ掲載)」と書く
     # ★補足に `credit` を書いた回はそれを出典にする(2026-12-03)。会場名と主催者が違う回

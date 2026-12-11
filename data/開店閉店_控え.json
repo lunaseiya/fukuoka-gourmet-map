@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-10",
+ "last_run": "2026-12-11",
  "items": {
   "https://kaiten-heiten.com/smaak-by-jacob-jan-boerma-hakata/": {
    "title": "【開店】SMAAK by Jacob Jan Boerma 博多",
@@ -1301,6 +1301,24 @@
    "url": "https://kaiten-heiten.com/tachibana-tenjin/",
    "verdict": "除外",
    "reason": "開店から1か月以上たっている(2026年11月1日)"
+  },
+  "https://kaiten-heiten.com/trial-go-nishishinorangedori/": {
+   "title": "【開店】TRIAL GO西新オレンジ通り店",
+   "event": "開店",
+   "name": "TRIAL GO西新オレンジ通り店",
+   "cats": [
+    "スーパーストア",
+    "小売店"
+   ],
+   "when": "2026年12月11日",
+   "when_iso": "2026-12-11",
+   "address": "福岡県福岡市早良区西新1丁目7-25",
+   "city": "福岡市早良区",
+   "first": false,
+   "found": "2026-12-11",
+   "url": "https://kaiten-heiten.com/trial-go-nishishinorangedori/",
+   "verdict": "採用",
+   "reason": "福岡市周辺のスーパーストア"
   }
  }
 }

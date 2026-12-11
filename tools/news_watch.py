@@ -187,16 +187,40 @@ def from_corp_news():
     return out
 
 
+GN_STATE = os.path.join(D, '速報_Google取得.json')   # 最後に取った時刻と、止められた検索語(次回の先頭に回す)
+GN_MIN_GAP = 50   # 分。スケジューラ(毎時07分)・速報の定期実行(毎時17分)・呼び水の確認が重なって 429 が増えた(2026-12-11)
+
+
 def from_gnews():
+    """Googleニュース。3か所から呼ばれても1時間に1回だけ引く。検索は when:1d なので毎時で取りこぼさない。
+    429 が2本続いたらその回は打ち切り、残りは次回の先頭に回す(待って引き直すと余計に止められる)"""
     out = []
-    for q in GNEWS_Q:
+    try:
+        st = json.load(open(GN_STATE, encoding='utf-8'))
+    except Exception:
+        st = {}
+    now = datetime.datetime.now()
+    if '--all' not in sys.argv and '--force-gnews' not in sys.argv and st.get('at'):
+        gap = (now - datetime.datetime.fromisoformat(st['at'])).total_seconds() / 60
+        if gap < GN_MIN_GAP:
+            print('  (Googleニュースは%d分前に取得ずみ。今回は飛ばす)' % gap)
+            return out
+    retry = [q for q in st.get('retry', []) if q in GNEWS_Q]
+    order = retry + [q for q in GNEWS_Q if q not in retry]
+    failed, streak = [], 0
+    for i, q in enumerate(order):
         url = 'https://news.google.com/rss/search?q=%s&hl=ja&gl=JP&ceid=JP:ja' % quote(q + ' when:1d')
-        x = None
-        for wait in (0, 45):   # 連続で叩くと429(closing_watch と同じ)。1回だけ待って取り直す
-            time.sleep(wait)
-            x = ow.fetch(url)
-            if x:
+        x = ow.fetch(url)
+        if not x:
+            failed.append(q)
+            streak += 1
+            if streak >= 2:
+                failed += order[i + 1:]
+                print('  ※Googleニュースが続けて止められた。残り%d本は次回の先頭に回す' % len(order[i + 1:]))
                 break
+            time.sleep(30)
+            continue
+        streak = 0
         time.sleep(random.uniform(6, 9))
         for it in re.findall(r'<item>(.*?)</item>', x or '', re.S):
             title = re.sub(r'\s+-\s+[^-]+$', '', tag(it, 'title'))
@@ -206,6 +230,7 @@ def from_gnews():
             except Exception:
                 at = ''
             out.append(dict(src='Google:' + tag(it, 'source'), title=title, corp='', url=tag(it, 'link'), at=at, text=title))
+    json.dump({'at': now.isoformat(timespec='seconds'), 'retry': failed}, open(GN_STATE, 'w', encoding='utf-8'), ensure_ascii=False)
     return out
 
 

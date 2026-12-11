@@ -163616,5 +163616,41 @@
   "untilLabel": "12月12日",
   "official": "https://chikushino.aeonmall.jp/event/f676c3d8-52ed-4a6e-bc43-da632a6d672d",
   "added": "2026-12-10"
+ },
+ {
+  "id": "stong-coffee-lab-meinohama",
+  "name": "stong coffee lab(ストング コーヒー ラボ)",
+  "area": "姪浜",
+  "city": "福岡市西区",
+  "pref": "福岡県",
+  "genre": "カフェ・自家焙煎コーヒー",
+  "lat": 33.5821149,
+  "lng": 130.326538,
+  "address": "福岡県福岡市西区姪の浜4丁目 MEINOHAMA STEPS 1階",
+  "visited": null,
+  "with": "friends",
+  "category": "gourmet",
+  "wish": true,
+  "kids": null,
+  "points": [
+   "姪浜駅から徒歩約4分・MEINOHAMA STEPSの1階",
+   "自家焙煎のスペシャルティコーヒー",
+   "席は多め・コンセントと無料Wi-Fiあり",
+   "金・土・日・祝は22時まで",
+   "テラス席はペット同伴OK・ドリンクの持ち帰りあり",
+   "⚠ 未訪問のため設備・営業時間は未確認(行ったら更新します)"
+  ],
+  "memo": "行ってみたいお店として登録。姪浜駅の近くにある自家焙煎コーヒーの店で、福岡が舞台のドラマのロケ地になったと紹介されている。当方は未訪問で、子連れの設備や営業時間は未確認です。",
+  "verdict": "未訪問のお店。姪浜駅から徒歩約4分、MEINOHAMA STEPS 1階の自家焙煎コーヒー専門店。席は多めでコンセント・無料Wi-Fiあり、金土日祝は22時まで、テラス席はペット同伴OK(いずれもInstagramの紹介投稿より)。子連れの設備は未確認。営業日・時間は変わることがあるので、行く前に公式で確認してください。",
+  "video": {
+   "youtube": null,
+   "tiktok": null,
+   "instagram": null
+  },
+  "thumb": null,
+  "photos": null,
+  "source": "sns:sora.cafe.fukuoka",
+  "added": "2026-12-11",
+  "geo_approx": true
  }
 ]

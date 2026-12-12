@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-11",
+ "last_run": "2026-12-12",
  "items": {
   "https://kaiten-heiten.com/smaak-by-jacob-jan-boerma-hakata/": {
    "title": "【開店】SMAAK by Jacob Jan Boerma 博多",
@@ -1319,6 +1319,60 @@
    "url": "https://kaiten-heiten.com/trial-go-nishishinorangedori/",
    "verdict": "採用",
    "reason": "福岡市周辺のスーパーストア"
+  },
+  "https://kaiten-heiten.com/sekibunkanshoten-takada/": {
+   "title": "【閉店】積文館書店 高田店",
+   "event": "閉店",
+   "name": "積文館書店 高田店",
+   "cats": [
+    "小売店",
+    "書店・文具"
+   ],
+   "when": "2027年1月17日",
+   "when_iso": "2027-01-17",
+   "address": "福岡県みやま市高田町濃施367 みやま市高田町",
+   "city": "みやま市",
+   "first": false,
+   "found": "2026-12-12",
+   "url": "https://kaiten-heiten.com/sekibunkanshoten-takada/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(みやま市)"
+  },
+  "https://kaiten-heiten.com/24sweets-kurumekamitumachi/": {
+   "title": "【開店】24スイーツショップ 久留米上津町店",
+   "event": "開店",
+   "name": "24スイーツショップ 久留米上津町店",
+   "cats": [
+    "洋菓子",
+    "飲食店"
+   ],
+   "when": "2026年12月12日",
+   "when_iso": "2026-12-12",
+   "address": "福岡県久留米市上津町1690-5",
+   "city": "久留米市",
+   "first": false,
+   "found": "2026-12-12",
+   "url": "https://kaiten-heiten.com/24sweets-kurumekamitumachi/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(久留米市)"
+  },
+  "https://kaiten-heiten.com/nomucha/": {
+   "title": "【開店】NOMUCHA",
+   "event": "開店",
+   "name": "NOMUCHA",
+   "cats": [
+    "お茶・紅茶・中国茶",
+    "飲食店"
+   ],
+   "when": "2026年12月12日",
+   "when_iso": "2026-12-12",
+   "address": "福岡県福岡市中央区渡辺通5丁目25-13",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-12",
+   "url": "https://kaiten-heiten.com/nomucha/",
+   "verdict": "採用",
+   "reason": "福岡市周辺のお茶・紅茶・中国茶"
   }
  }
 }

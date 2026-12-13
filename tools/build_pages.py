@@ -253,10 +253,7 @@ def build():
             verdict_block = '<div class="card verdict">%s</div>' % esc_rich(s['verdict'])
 
         links = []
-        if s.get('booking'):
-            links.append('<a class="btn jalan" href="%s" rel="nofollow noopener" target="_blank">じゃらんで予約</a><span class="pr">PR</span>' % esc(s['booking']))
-        if s.get('asoview'):
-            links.append('<a class="btn aso" href="%s" rel="nofollow noopener" target="_blank">チケットを買う</a><span class="pr">PR</span>' % esc(s['asoview']))
+        # 2026-12-14 収益化を停止(ユーザー確定): じゃらん/アソビューのPRボタンは出さない。データ(booking/asoview)は残す
         if s.get('web'):
             links.append('<a class="btn" href="%s" rel="nofollow noopener" target="_blank">公式サイト</a>' % esc(s['web']))
         if s.get('floormap'):   # 公式フロアマップ(館内図は画像を複製せずリンク・2026-10-24)

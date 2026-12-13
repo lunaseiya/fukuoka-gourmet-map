@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-12",
+ "last_run": "2026-12-14",
  "items": {
   "https://kaiten-heiten.com/smaak-by-jacob-jan-boerma-hakata/": {
    "title": "【開店】SMAAK by Jacob Jan Boerma 博多",
@@ -1373,6 +1373,97 @@
    "url": "https://kaiten-heiten.com/nomucha/",
    "verdict": "採用",
    "reason": "福岡市周辺のお茶・紅茶・中国茶"
+  },
+  "https://kaiten-heiten.com/yakiniku-kabaro/": {
+   "title": "【閉店】ホルモン焼き かばろ",
+   "event": "閉店",
+   "name": "ホルモン焼き かばろ",
+   "cats": [
+    "焼肉・ホルモン",
+    "飲食店"
+   ],
+   "when": "2027年1月11日",
+   "when_iso": "2027-01-11",
+   "address": "福岡県福岡市西区野方1丁目17-24",
+   "city": "福岡市西区",
+   "first": false,
+   "found": "2026-12-13",
+   "url": "https://kaiten-heiten.com/yakiniku-kabaro/",
+   "verdict": "採用",
+   "reason": "福岡市周辺の焼肉・ホルモン"
+  },
+  "https://kaiten-heiten.com/sakaba-yoshimiya/": {
+   "title": "【開店】酒場 よしみ屋",
+   "event": "開店",
+   "name": "酒場 よしみ屋",
+   "cats": [
+    "居酒屋",
+    "飲食店"
+   ],
+   "when": "2026年12月12日",
+   "when_iso": "2026-12-12",
+   "address": "福岡県福岡市中央区那の川2-8-15",
+   "city": "福岡市中央区",
+   "first": false,
+   "found": "2026-12-13",
+   "url": "https://kaiten-heiten.com/sakaba-yoshimiya/",
+   "verdict": "採用",
+   "reason": "福岡市周辺の居酒屋"
+  },
+  "https://kaiten-heiten.com/yamaokaya-shingu/": {
+   "title": "【開店】ラーメン山岡家 新宮店",
+   "event": "開店",
+   "name": "ラーメン山岡家 新宮店",
+   "cats": [
+    "ラーメン・ちゃんぽん",
+    "飲食店"
+   ],
+   "when": "2026年12月12日",
+   "when_iso": "2026-12-12",
+   "address": "福岡県糟屋郡新宮町原上1388-1",
+   "city": "糟屋郡新宮町",
+   "first": false,
+   "found": "2026-12-13",
+   "url": "https://kaiten-heiten.com/yamaokaya-shingu/",
+   "verdict": "採用",
+   "reason": "福岡市周辺のラーメン・ちゃんぽん"
+  },
+  "https://kaiten-heiten.com/shokudo-hinoma/": {
+   "title": "【開店】食堂 日ノ間（居酒屋ひのま）",
+   "event": "開店",
+   "name": "食堂 日ノ間（居酒屋ひのま）",
+   "cats": [
+    "定食・食堂",
+    "居酒屋",
+    "飲食店"
+   ],
+   "when": "2026年11月20日",
+   "when_iso": "2026-11-20",
+   "address": "福岡県福岡市博多区銀天町2-2-35 アバンティ銀天町1階",
+   "city": "福岡市博多区",
+   "first": false,
+   "found": "2026-12-14",
+   "url": "https://kaiten-heiten.com/shokudo-hinoma/",
+   "verdict": "採用",
+   "reason": "福岡市周辺の定食・食堂"
+  },
+  "https://kaiten-heiten.com/burgerking-aeon-otsukane-sc/": {
+   "title": "【開店】バーガーキング® イオン乙金ショッピングセンター店",
+   "event": "開店",
+   "name": "バーガーキング® イオン乙金ショッピングセンター店",
+   "cats": [
+    "ハンバーガー",
+    "飲食店"
+   ],
+   "when": "2026年12月23日",
+   "when_iso": "2026-12-23",
+   "address": "福岡県大野城市乙金3-23-1 イオン乙金ショッピングセンター 1F",
+   "city": "大野城市",
+   "first": false,
+   "found": "2026-12-14",
+   "url": "https://kaiten-heiten.com/burgerking-aeon-otsukane-sc/",
+   "verdict": "採用",
+   "reason": "福岡市周辺のハンバーガー"
   }
  }
 }

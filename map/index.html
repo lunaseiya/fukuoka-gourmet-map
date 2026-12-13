@@ -1093,10 +1093,7 @@
   }
   #map:not(.z-deep) .ug-label { display: none; }
 </style>
-<!-- バリューコマース LinkSwitch: ページ内の提携先生URL(食べログ等)を自動でアフィリエイトリンクに変換 -->
-<script type="text/javascript" language="javascript">
-    var vc_pid = "892682809";
-</script><script type="text/javascript" src="//aml.valuecommerce.com/vcdal.js" async></script>
+<!-- 2026-12-14 収益化を停止(ユーザー確定)。LinkSwitch(vc_pid 892682809)を外した。再開時はここに戻す -->
 <script src="../analytics.js" defer></script>
 </head>
 <body>
@@ -1582,15 +1579,12 @@ function videoLinksHtml(spot, cls) {
   if (video && video.instagram) items.push(`<a href="${video.instagram}" target="_blank" rel="noopener">Instagram</a>`);
   items.push(`<a class="web-btn" href="${webUrl(spot)}" target="_blank" rel="noopener">🌐 詳細</a>`);
   // 食べログは「詳細」とは別ボタンにする(詳細=公式サイト/地図、食べログ=口コミ・予約)
+  // 食べログは提携なしの普通のリンク(口コミを見る用)
   if (spot.tabelog) {
-    // バリューコマースの食べログ提携は 2026/11/01 で終了 → 11/2 以降は広告ではないので PR 札を出さない
-    const tabelogPr = new Date() < new Date("2026-11-02T00:00:00+09:00");
-    items.push(`<a class="tabelog-btn" href="${spot.tabelog}" target="_blank" rel="noopener">食べログ</a>${tabelogPr ? `<span class="pr-badge">PR</span>` : ""}`);
+    items.push(`<a class="tabelog-btn" href="${spot.tabelog}" target="_blank" rel="noopener">食べログ</a>`);
   }
-  // アソビューのWEBチケット(生URL→LinkSwitchが自動変換)
-  if (spot.asoview) {
-    items.push(`<a class="ticket-btn" href="${spot.asoview}" target="_blank" rel="noopener">チケットを買う</a><span class="pr-badge">PR</span>`);
-  }
+  // 2026-12-14 収益化を停止: アソビュー(チケット)・じゃらん・楽天トラベルのボタンを出さない。
+  // spot.asoview / spot.booking のデータは spots.json に残してある(再開時はこのコメントの位置に戻す)
   // 公式サイトの席予約。提携が無く報酬も発生しないのでPR表記は付けない
   if (spot.reserve) {
     items.push(`<a class="reserve-btn" href="${spot.reserve}" target="_blank" rel="noopener">席を予約</a>`);
@@ -1598,15 +1592,6 @@ function videoLinksHtml(spot, cls) {
   // 公式フロアマップ(モール等)。画像は複製せずリンクで飛ばす(2026-10-24)
   if (spot.floormap) {
     items.push(`<a class="floormap-btn" href="${spot.floormap}" target="_blank" rel="noopener">フロアマップ(公式)</a>`);
-  }
-  if (isStaySpot(spot)) {
-    // その宿のじゃらんページが分かっていれば直リンクする。
-    // トップページ着地より成約率が高いので、booking があるときは楽天(トップ)は出さない。
-    if (spot.booking) {
-      items.push(`<a class="aff-jalan" href="${spot.booking}" target="_blank" rel="nofollow noopener">じゃらんで予約</a><span class="pr-badge">PR</span>`);
-    } else {
-      items.push(`<a class="aff-rakuten" href="${AFF_RAKUTEN_TRAVEL}" target="_blank" rel="nofollow noopener">楽天トラベル</a><span class="pr-badge">PR</span>`);
-    }
   }
   return `<div class="${cls}">${items.join("")}</div>`;
 }
@@ -2386,7 +2371,6 @@ function fukkoHtml(spot) {
         <a href="${FUKKO_JALAN}" rel="nofollow noopener" target="_blank">じゃらん</a>
         ${rk ? ` / <a href="https://travel.rakuten.co.jp/special/kyushuouen/${rk}/" rel="nofollow noopener" target="_blank">楽天トラベル</a>` : ""}
       </span>
-      ${f.url ? `<a class="ltd-link" href="${escapeHtml(f.url)}" rel="nofollow noopener" target="_blank">この宿を見る</a><span class="pr-badge">PR</span>` : ""}
     </div>`;
 }
 function isExpired(spot) {

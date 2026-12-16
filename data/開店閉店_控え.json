@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-15",
+ "last_run": "2026-12-16",
  "items": {
   "https://kaiten-heiten.com/smaak-by-jacob-jan-boerma-hakata/": {
    "title": "【開店】SMAAK by Jacob Jan Boerma 博多",
@@ -1464,6 +1464,42 @@
    "url": "https://kaiten-heiten.com/burgerking-aeon-otsukane-sc/",
    "verdict": "採用",
    "reason": "福岡市周辺のハンバーガー"
+  },
+  "https://kaiten-heiten.com/appareudon-okawa/": {
+   "title": "【開店】あっぱれうどん大川店",
+   "event": "開店",
+   "name": "あっぱれうどん大川店",
+   "cats": [
+    "そば・うどん店",
+    "飲食店"
+   ],
+   "when": "2026年12月15日",
+   "when_iso": "2026-12-15",
+   "address": "福岡県大川市上巻字野口430-1 ゆめタウン大川1階",
+   "city": "大川市",
+   "first": false,
+   "found": "2026-12-16",
+   "url": "https://kaiten-heiten.com/appareudon-okawa/",
+   "verdict": "除外",
+   "reason": "福岡市とその周辺ではない(大川市)"
+  },
+  "https://kaiten-heiten.com/uchidaya-shingu/": {
+   "title": "【開店】うちだ屋 新宮店",
+   "event": "開店",
+   "name": "うちだ屋 新宮店",
+   "cats": [
+    "そば・うどん店",
+    "飲食店"
+   ],
+   "when": "2026年12月15日",
+   "when_iso": "2026-12-15",
+   "address": "福岡県糟屋郡新宮町三代西2-6-8",
+   "city": "糟屋郡新宮町",
+   "first": true,
+   "found": "2026-12-16",
+   "url": "https://kaiten-heiten.com/uchidaya-shingu/",
+   "verdict": "採用",
+   "reason": "「初出店」などの記載あり(公式で要確認)"
   }
  }
 }

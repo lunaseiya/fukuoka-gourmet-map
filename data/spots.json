@@ -29483,9 +29483,9 @@
   "city": "福岡市博多区",
   "pref": "福岡県",
   "genre": "ハンバーガー",
-  "lat": 33.589912,
-  "lng": 130.420395,
-  "visited": null,
+  "lat": 33.5905,
+  "lng": 130.42165,
+  "visited": "2026-12-17",
   "with": "family",
   "kids": {
    "stroller": true,
@@ -29495,7 +29495,7 @@
    "serveMin": null,
    "noise": null
   },
-  "verdict": "博多駅ビル(デイトスアネックス)2階。駐車場なし。ベビーカーはエレベーター利用可。",
+  "verdict": "博多駅ビル(デイトスアネックス)2階。駐車場なし。ベビーカーはエレベーター利用可。 ⭐モス・ケンタッキー・スターバックスが並ぶ共用席に子供椅子あり(ベルト付きはスタバ前・ベルトなしもあり。2026-12-17 現地確認)。",
   "video": {
    "youtube": null,
    "tiktok": null,
@@ -29514,12 +29514,17 @@
    "url": "https://www.mos.jp/"
   },
   "points": [
-   "子供椅子あり",
+   "共用席に子供椅子(ベルト付き・ベルトなしの2種)",
    "ベビーカーはエレベーターで行ける",
    "⚠ 駐車場なし"
   ],
   "memo": "博多駅ビルのデイトスアネックス2階にあるモスバーガー。",
-  "in": "hakataeki"
+  "in": "hakataeki",
+  "photos": [
+   "deitos-annex_chair01_ベルト付きの子供椅子(スタバ前).jpg",
+   "deitos-annex_chair02_ベルトなしの子供椅子(KFCのそば).jpg",
+   "deitos-annex_chair03_座ったところ(ベルトなし).jpg"
+  ]
  },
  {
   "id": "spd0a31b527a",
@@ -29615,9 +29620,9 @@
   "city": "福岡市博多区",
   "pref": "福岡県",
   "genre": "フライドチキン",
-  "lat": 33.589912,
-  "lng": 130.420395,
-  "visited": null,
+  "lat": 33.5905,
+  "lng": 130.42165,
+  "visited": "2026-12-17",
   "with": "family",
   "kids": {
    "stroller": true,
@@ -29627,7 +29632,7 @@
    "serveMin": null,
    "noise": null
   },
-  "verdict": "JR博多駅構内・駅ビル内店舗。専用駐車場なし。",
+  "verdict": "JR博多駅構内・駅ビル内店舗。専用駐車場なし。 ⭐モス・ケンタッキー・スターバックスが並ぶ共用席に子供椅子あり(ベルト付きはスタバ前・ベルトなしもあり。2026-12-17 現地確認)。",
   "video": {
    "youtube": null,
    "tiktok": null,
@@ -29636,12 +29641,17 @@
   "thumb": null,
   "wish": false,
   "points": [
-   "子供椅子あり",
+   "共用席に子供椅子(ベルト付き・ベルトなしの2種)",
    "ベビーカーで入れる",
    "⚠ 専用駐車場なし"
   ],
   "memo": "JR博多駅構内・駅ビル内にあるケンタッキー。",
-  "in": "hakataeki"
+  "in": "hakataeki",
+  "photos": [
+   "deitos-annex_chair01_ベルト付きの子供椅子(スタバ前).jpg",
+   "deitos-annex_chair02_ベルトなしの子供椅子(KFCのそば).jpg",
+   "deitos-annex_chair03_座ったところ(ベルトなし).jpg"
+  ]
  },
  {
   "id": "spd9599712f8",
@@ -163872,5 +163882,47 @@
    "toddler",
    "kids"
   ]
+ },
+ {
+  "id": "starbucks-hakata-deitos-annex",
+  "name": "スターバックス コーヒー 博多デイトスアネックス店",
+  "area": "博多駅",
+  "city": "福岡市博多区",
+  "pref": "福岡県",
+  "genre": "カフェ",
+  "category": "gourmet",
+  "lat": 33.5905,
+  "lng": 130.42165,
+  "visited": null,
+  "with": "family",
+  "kids": {
+   "stroller": null,
+   "diaper": null,
+   "tatami": false,
+   "kidsChair": true,
+   "serveMin": null,
+   "noise": null
+  },
+  "verdict": "博多駅ビル(デイトスアネックス)の店。⭐モス・ケンタッキー・スターバックスが並ぶ共用席に子供椅子あり(ベルト付きはスタバ前・ベルトなしもあり。2026-12-17 現地確認)。 フロアは要確認。",
+  "video": {
+   "youtube": null,
+   "tiktok": null,
+   "instagram": null
+  },
+  "thumb": null,
+  "wish": true,
+  "in": "hakataeki",
+  "points": [
+   "店の前の共用席にベルト付きの子供椅子",
+   "ベルトなしの子供椅子もある",
+   "⚠ 専用駐車場なし"
+  ],
+  "memo": "博多駅ビルのスターバックス。店の前の共用席にベルト付きの子供椅子がある。",
+  "photos": [
+   "deitos-annex_chair01_ベルト付きの子供椅子(スタバ前).jpg",
+   "deitos-annex_chair02_ベルトなしの子供椅子(KFCのそば).jpg",
+   "deitos-annex_chair03_座ったところ(ベルトなし).jpg"
+  ],
+  "added": "2026-12-17"
  }
 ]

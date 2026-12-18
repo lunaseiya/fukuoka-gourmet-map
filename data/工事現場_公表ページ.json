@@ -225,5 +225,19 @@
    "(天神ビッグバン OR 博多コネクティッド) (完成 OR 竣工 OR 外観 OR 概要) 発表",
    "福岡 (再開発組合 OR 市街地再開発) (設立 OR 認可)"
   ]
+ },
+ {
+  "no": "35",
+  "name": "博多コネクティッド 認定ビル(博多新三井ビル・博多駅東2丁目ほか)",
+  "must": "博多コネクティッド|博多新三井|博多駅東.?2.?丁目オフィス|コネクティッドボーナス",
+  "pages": [
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/toshi/HAKATA_CONNECTED.html",
+   "https://www.city.fukuoka.lg.jp/jutaku-toshi/kaihatsu/toshi/HAKATA_CONNECTED_BONUS.html"
+  ],
+  "news": [
+   "博多コネクティッドボーナス 認定",
+   "博多新三井ビル (テナント OR 開業 OR 竣工 OR 店舗)",
+   "\"博多駅東2丁目\" オフィスプロジェクト"
+  ]
  }
 ]

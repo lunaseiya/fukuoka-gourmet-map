@@ -35,6 +35,7 @@ h2{font-family:var(--f-disp);font-size:19px;margin:0 0 4px;display:flex;align-it
 h2 .n{font-family:var(--f-body);font-size:12px;color:var(--sub);font-weight:700}
 .lead{color:var(--sub);font-size:12.5px;margin:0 0 10px}
 .list{display:grid;gap:8px}
+.glance{display:grid;gap:10px}.glance .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.glance h3{font-family:var(--f-disp);font-size:16px;margin:0 0 6px;display:flex;gap:8px;align-items:baseline}.glance h3 small{font-family:var(--f-body);font-size:12px;color:var(--sub)}.glance ol{margin:0;padding-left:22px}.glance li{margin:5px 0}.glance li b{display:block}.glance li span{color:var(--sub);font-size:13px}.glance .b-can{border-left:6px solid var(--st-done)}.glance .b-shoot{border-left:6px solid var(--st-shot)}.glance .b-wait{border-left:6px solid var(--st-skip)}
 .item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:64px 1fr;gap:4px 12px;min-width:0}
 .item.hide{display:none}
 .when{grid-row:span 3;text-align:center;align-self:start}
@@ -69,9 +70,18 @@ html{scroll-behavior:smooth}
     <div class="built" id="built"></div>
   </header>
   <nav aria-label="セクション">
-    <a href="#shotlist">撮影リスト</a><a href="#urgent">急ぎ</a><a href="#work">制作</a><a href="#closing">見納め</a><a href="#opening">開店予定</a><a href="#flash">速報</a><a href="#patrol">工事の定点</a><a href="#kako">過去今未来</a><a href="#mada">まだ決まってない話</a><a href="#hotel">ホテル</a><a href="#schedule">投稿予定</a>
+    <a href="#now">ひと目で</a><a href="#can">作れる動画</a><a href="#shotlist">撮影リスト</a><a href="#urgent">急ぎ</a><a href="#work">制作</a><a href="#closing">見納め</a><a href="#opening">開店予定</a><a href="#flash">速報</a><a href="#patrol">工事の定点</a><a href="#kako">過去今未来</a><a href="#mada">まだ決まってない話</a><a href="#hotel">ホテル</a><a href="#schedule">投稿予定</a>
   </nav>
   <div class="tools"><label><input type="checkbox" id="hideDone"> 投稿済みを隠す</label></div>
+
+  <section id="now"><h2>ひと目で</h2>
+    <p class="lead">上から「いま作れる」「撮れば作れる」「条件が来たら作れる」「ついでに撮りためる」。くわしくは下の各欄に。</p>
+    <div class="glance" id="l-now"></div></section>
+
+  <section id="can"><h2>今ある素材で作れる動画 <span class="n" id="n-can"></span></h2>
+    <p class="lead">撮影済みの素材から、こういう動画が作れます。「◯◯作って」と言ってもらえれば始めます。</p>
+    <div class="list" id="l-can"></div>
+    <details><summary id="s-unreg">まだ提案を書いていない素材フォルダ</summary><p class="lead" style="margin-top:6px">最近入った素材で、提案がまだのもの(投稿済みの回の素材も混ざっています)。気になるものがあれば言ってください。</p><div class="list" id="l-unreg"></div></details></section>
 
   <section id="shotlist"><h2>撮影リスト <span class="n" id="n-shotlist"></span></h2>
     <p class="lead">撮りに行くと決めたもの。現地で撮るものと、聞くこと。</p>
@@ -82,9 +92,9 @@ html{scroll-behavior:smooth}
     <div class="list" id="l-urgent"></div></section>
 
   <section id="work"><h2>制作の進み具合 <span class="n" id="n-work"></span></h2>
-    <p class="lead">レビュー待ち=あなたの確認待ち。作成可能=素材は揃っていて、合図があれば作れる。</p>
+    <p class="lead">レビュー待ち=あなたの確認待ち。予約待ち=OK済みで予約がまだ。作れるものは一番上の「作れる動画」に移しました。</p>
     <div class="list" id="l-work"></div>
-    <details><summary id="s-unreg">台帳にない最近の素材フォルダ</summary><p class="lead" style="margin-top:6px">投げたけど話していない素材かもしれません。どうするか教えてください。</p><div class="list" id="l-unreg"></div></details></section>
+</section>
 
   <section id="closing"><h2>見納め <span class="n" id="n-closing"></span></h2>
     <p class="lead">閉店・閉館・建て替え。撮りどきは閉店日の4週前〜前日。</p>
@@ -208,7 +218,28 @@ function render(){
   const W = D.pipeline || [];
   const cnt = s => W.filter(r => r.stage === s).length;
   $('n-work').textContent = `レビュー待ち${cnt('レビュー待ち')}・予約待ち${cnt('予約待ち')}・作成可能${cnt('作成可能')}`;
-  $('l-work').innerHTML = W.map(r => `<div class="item" data-st="${esc(r.stage)}">
+  const CAN = W.filter(r => r.stage === '作成可能');
+  const li = a => a.map(x => `<li><b>${esc(x[0])}</b><span>${esc(x[1]||'')}</span></li>`).join('') || '<li><span>いまはありません</span></li>';
+  const SHOOT = W.filter(r => ['素材待ち','撮影待ち'].includes(r.stage)).map(r => [r.title, '撮るもの: ' + (r.next||'')])
+    .concat(SL.filter(r => ['未撮影','撮影待ち','撮影予定','判断待ち'].includes(r.st)).sort((a,b) => (a.left==null)-(b.left==null) || (a.left||0)-(b.left||0))
+      .map(r => [(r.st==='判断待ち' ? '【撮る・撮らないを決める】' : '') + r.name, (r.left!=null ? `あと${r.left}日 ・ ` : '') + (r.st==='判断待ち' ? (r.why||'') : '撮るもの: ' + ((r.shots||[])[0]||''))]));
+  const STOCK = SL.filter(r => r.st === '撮りだめ').map(r => [r.name, r.wake || '動画にする予定はなし。行ったら同じフォルダに足す']);
+  const WAIT = W.filter(r => r.stage === '保留').map(r => [r.title, '作れる条件: ' + (r.wake || r.next || '')])
+    .concat(SL.filter(r => r.st === '情報待ち').map(r => [r.name, '撮る条件: ' + (r.wake || '')]));
+  $('l-now').innerHTML = `<div class="box b-can"><h3>いま作れる <small>${CAN.length}本・「◯◯作って」で始めます</small></h3><ol>${li(CAN.map(r => [r.title, (r.plan||{}).hook || r.next]))}</ol></div>
+    <div class="box b-shoot"><h3>撮れば作れる <small>${SHOOT.length}件・くわしくは撮影リスト</small></h3><ol>${li(SHOOT)}</ol></div>
+    <div class="box b-wait"><h3>条件が来たら作れる <small>${WAIT.length}件・情報や時期を待っている</small></h3><ol>${li(WAIT)}</ol></div>
+    <div class="box b-wait"><h3>ついでに撮りためる <small>${STOCK.length}件・近くに寄ったら</small></h3><ol>${li(STOCK)}</ol></div>`;
+  const ln = (t, v) => v ? `<div class="meta"><b>${t}</b> ${esc(v)}</div>` : '';
+  $('n-can').textContent = `${CAN.length}本`;
+  $('l-can').innerHTML = CAN.map(r => { const p = r.plan || {}; return `<div class="item" data-st="作成可能">
+      <div class="when"><b>${r.n || '—'}</b><span>${r.n ? '素材' : ''}</span></div>
+      <div class="row">${chip('作成可能')}${p.kata ? `<span class="chip kind">${esc(p.kata)}</span>` : ''}</div>
+      <div class="name">${esc(r.title)}</div>
+      ${p.hook ? `<div class="meta" style="font-size:15px"><b>こういう動画:</b> ${esc(p.hook)}</div>` : ''}
+      ${ln('出す先', p.media)}${ln('ある素材', p.have)}${ln('足りないもの', p.need)}
+      <div class="meta">${esc(r.note || '')}${r.folder ? `<div class="folder">フォルダ: ${esc(r.folder)}</div>` : ''}</div></div>`; }).join('') || '<p class="empty">いま作れるものはありません。</p>';
+  $('l-work').innerHTML = W.filter(r => r.stage !== '作成可能').map(r => `<div class="item" data-st="${esc(r.stage)}">
       <div class="when"><b>${r.left==null ? (r.n ? r.n : '—') : r.left<=0 ? '今日' : md(r.d)}</b><span>${r.left==null ? (r.n ? '素材' : '') : r.left<=0 ? 'できる' : 'から'}</span></div>
       <div class="row">${chip(r.stage)}</div>
       <div class="name">${esc(r.title)}</div>

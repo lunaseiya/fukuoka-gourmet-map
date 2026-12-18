@@ -198,13 +198,15 @@ def pipeline():
         n, last = folder_info(e['folder']) if e.get('folder') else (0, None)
         rows.append(dict(e, n=n, d=e.get('date', ''), left=(iso(e['date']) - TODAY).days if iso(e.get('date', '')) else None))
     rows.sort(key=lambda r: (STAGES.index(r['stage']) if r['stage'] in STAGES else 99, r.get('d', '')))
-    known = {e.get('folder', '').split('/')[0] for e in led}
+    known = {x for e in led for x in e.get('folder', '').split('/')[:2]}
     fresh = []
-    for f in os.listdir(ROOT):
-        p = os.path.join(ROOT, f)
-        if not os.path.isdir(p) or SYS_DIRS.match(f) or f in known:
+    # 2026-12-18 フォルダ整理: 撮影済み・未投稿の素材は「A_いま作れる…」の箱の中にある
+    abox = next((x for x in os.listdir(ROOT) if x.startswith('A_')), None)
+    for f in (os.listdir(os.path.join(ROOT, abox)) if abox else []):
+        p = os.path.join(ROOT, abox, f)
+        if not os.path.isdir(p) or f in known:
             continue
-        n, last = folder_info(f)
+        n, last = folder_info(abox + '/' + f)
         mt = max((os.path.getmtime(os.path.join(dp, x)) for dp, _, fs in os.walk(p) for x in fs if MEDIA.search(x)), default=0)
         if n and mt and (NOW.timestamp() - mt) < 45 * 86400:
             fresh.append(dict(title=f, n=n, upd=datetime.date.fromtimestamp(mt).isoformat()))

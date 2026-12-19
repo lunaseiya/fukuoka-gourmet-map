@@ -92506,44 +92506,62 @@
  },
  {
   "id": "igcc31a53cbe",
-  "name": "KOSeling JAPAN cafe",
+  "name": "nodoca CAFE(KOSelig JAPAN cafe 二日市店)",
   "area": "二日市中央",
   "city": "筑紫野市",
   "pref": "福岡県",
   "genre": "カフェ",
   "lat": 33.496256,
   "lng": 130.518437,
-  "address": "福岡県筑紫野市二日市中央2丁目",
-  "visited": null,
+  "address": "福岡県筑紫野市二日市中央2-10-10 nodoca 1F",
+  "visited": "2026-12-15",
   "with": "family",
   "category": "gourmet",
-  "wish": true,
+  "wish": false,
   "kids": {
    "stroller": true,
    "diaper": true,
    "tatami": null,
-   "kidsChair": null,
+   "kidsChair": true,
    "kidsMenu": null,
    "serveMin": null,
    "noise": null
   },
   "points": [
-   "キッズスペースあり",
-   "オムツ替え台あり",
-   "ベビーカー入店OK",
-   "⚠ Instagramの投稿より(2023〜24年時点・未確認)"
+   "キッズスペースあり(ままごと・絵本・積み木)",
+   "子供椅子あり",
+   "トイレにおむつ替え台あり",
+   "ベビーカー入店OK(投稿情報・現地では未確認)",
+   "店の真ん中に暖炉・席でキャンドルを灯せる"
   ],
-  "memo": "Instagramの子連れカフェ紹介の投稿(2023〜24年)より。キッズスペースあり、オムツ替え台あり、ベビーカー入店OK。設備は現地未確認。",
-  "verdict": "Instagramの子連れカフェ紹介の投稿(2023〜24年時点)に「キッズスペースあり・オムツ替え台あり・ベビーカー入店OK」とあった店。当方は未訪問で設備は未確認。営業 9:30〜17:00(投稿時点)。行ったら確認して更新します。",
+  "memo": "暖炉のあるカフェなのに、階段の下にキッズスペースがある。たまごのオープンサンドプレートは11時30分から・なくなり次第終了。JR二日市駅から徒歩1分。",
+  "verdict": "たまごのオープンサンドプレートを食べた。半熟たまごがとろとろで、サラダもたっぷり。店の真ん中に暖炉があり、注文すると約20種類のキャンドルから1つ選んで席で灯せる。階段の下のキッズスペースにままごと・絵本・積み木があり、料理を待つ間も子供が退屈しなかった。子供椅子あり、トイレにおむつ替え台あり。まわりも子連れのお客さんが多かった。営業日と時間は公式で確認を。",
   "video": {
-   "youtube": null,
-   "tiktok": null,
+   "youtube": "https://youtu.be/sIDPJEi8wW8",
+   "tiktok": "https://www.tiktok.com/@tencone/video/7720825651925765383",
    "instagram": null
   },
-  "thumb": null,
-  "photos": null,
+  "thumb": "igcc31a53cbe.jpg",
+  "photos": [
+   "igcc31a53cbe_01_たまごのオープンサンドプレート.jpg",
+   "igcc31a53cbe_02_看板.jpg",
+   "igcc31a53cbe_03_キッズスペースの積み木.jpg",
+   "igcc31a53cbe_04_絵本.jpg",
+   "igcc31a53cbe_05_子供椅子.jpg",
+   "igcc31a53cbe_06_トイレのおむつ替え台.jpg"
+  ],
   "source": "instagram:@kodomoto_cafe",
-  "added": "2026-10-31"
+  "added": "2026-10-31",
+  "meals": [
+   {
+    "date": "2026-12-15",
+    "items": [
+     "たまごのオープンサンドプレート",
+     "アイスコーヒー"
+    ],
+    "src": "店頭の看板"
+   }
+  ]
  },
  {
   "id": "ig10193bb4df",

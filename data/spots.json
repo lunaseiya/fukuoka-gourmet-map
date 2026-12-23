@@ -164240,5 +164240,107 @@
   ],
   "memo": "福岡空港のすぐそばで、飛行機を見上げながら遊べる公園。飛行機の形の複合遊具と斜面の長いすべり台、柵つきの砂場がある。2026年10月22日に訪問。",
   "added": "2026-12-18"
+ },
+ {
+  "id": "ev-274567-bossezofuk",
+  "name": "もふもふ ふれあいワールド(E・ZO 6階)",
+  "area": "BOSS E・ZO FUKUOKA",
+  "city": "福岡市中央区",
+  "pref": "福岡県",
+  "genre": "期間限定イベント",
+  "lat": 33.594944,
+  "lng": 130.363646,
+  "address": null,
+  "visited": null,
+  "with": "family",
+  "kids": {
+   "stroller": null,
+   "diaper": null,
+   "tatami": null,
+   "kidsChair": null,
+   "serveMin": null,
+   "noise": "ok"
+  },
+  "verdict": "ヒマラヤマーモットやカワウソに会える・海の生きもののタッチプール・ウサギなどのふれあいは別料金・予約はいらない・最終入場16:30",
+  "video": {
+   "youtube": null,
+   "tiktok": null,
+   "instagram": null
+  },
+  "thumb": null,
+  "wish": true,
+  "category": "play",
+  "until": "2027-01-11",
+  "untilLabel": "1月11日",
+  "official": "https://yokanavi.com/events/274567",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "ev-3-bossezofuk",
+  "name": "ダイナソーミッション!(E・ZO 4階)",
+  "area": "BOSS E・ZO FUKUOKA",
+  "city": "福岡市中央区",
+  "pref": "福岡県",
+  "genre": "期間限定イベント",
+  "lat": 33.594944,
+  "lng": 130.363646,
+  "address": null,
+  "visited": null,
+  "with": "family",
+  "kids": {
+   "stroller": null,
+   "diaper": null,
+   "tatami": null,
+   "kidsChair": null,
+   "serveMin": null,
+   "noise": "ok"
+  },
+  "verdict": "薄暗いエリアで恐竜を調査するクイズ・クリアすると本物の化石を発掘できる・見つけた化石は1個持ち帰れる・3〜6歳500円・2歳以下は無料",
+  "video": {
+   "youtube": null,
+   "tiktok": null,
+   "instagram": null
+  },
+  "thumb": null,
+  "wish": true,
+  "category": "play",
+  "until": "2027-01-11",
+  "untilLabel": "1月11日",
+  "official": "https://e-zofukuoka.com/news/event/2026102238054/",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "ev-fa273f9f-82c2-480a-b4c3-5-aeonmallfu",
+  "name": "巨大恐竜がやってくる!(工作体験・イオンモール福岡)",
+  "area": "イオンモール福岡",
+  "city": "糟屋郡粕屋町",
+  "pref": "福岡県",
+  "genre": "期間限定イベント",
+  "lat": 33.596455,
+  "lng": 130.480286,
+  "address": null,
+  "visited": null,
+  "with": "family",
+  "kids": {
+   "stroller": null,
+   "diaper": null,
+   "tatami": null,
+   "kidsChair": null,
+   "serveMin": null,
+   "noise": "ok"
+  },
+  "verdict": "恐竜のお家づくりを体験できる・恐竜の化石掘りを体験できる・どちらか1つ・各日先着100名・なくなり次第おわり",
+  "video": {
+   "youtube": null,
+   "tiktok": null,
+   "instagram": null
+  },
+  "thumb": null,
+  "wish": true,
+  "category": "play",
+  "until": "2026-12-27",
+  "untilLabel": "12月27日",
+  "official": "https://fukuoka.aeonmall.jp/event/fa273f9f-82c2-480a-b4c3-5ba92e6c86ff",
+  "added": "2026-12-23"
  }
 ]

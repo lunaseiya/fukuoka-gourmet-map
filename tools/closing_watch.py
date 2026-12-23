@@ -122,7 +122,20 @@ def crawl():
     return out
 
 
+def closed_words():
+    """投稿済み・見送りでクローズした題材(2026-12-20 ユーザー「ツナパハは投稿済みなのでクローズでOK」)。
+    data/見納め_クローズ.json の語を名前に含む記事は、一覧にも撮影リストにも出さない"""
+    p = os.path.join(os.path.dirname(OUT_JSON), '見納め_クローズ.json')
+    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else []
+
+
+def not_closed(items):
+    ws = closed_words()
+    return [x for x in items if not any(w in x['name'] for w in ws)]
+
+
 def show(items):
+    items = not_closed(items)
     lines = ['■ 見納めウォッチ(閉店・営業終了・閉館・建て替え)  作成 %s' % TODAY.isoformat(),
              '  撮りどき = 終了日の4週前〜前日。日付が読めないものは記事を開いて確認(見出しだけ・推測で日付を入れない)', '']
     fut = sorted([x for x in items if x.get('when_iso') and x['when_iso'] >= TODAY.isoformat()], key=lambda x: x['when_iso'])
@@ -146,7 +159,7 @@ def show(items):
 def due(days=28):
     """撮影リストに必ず載せるもの(2026-11-17 ユーザー「撮れるタイミングがシビアなので、必ず本日の撮影リストに」)。
     shoot_conditions.py の最後から呼ばれる。終了日まで28日以内 + 日付未確認で記事が14日以内のもの"""
-    items = json.load(open(OUT_JSON, encoding='utf-8')) if os.path.exists(OUT_JSON) else []
+    items = not_closed(json.load(open(OUT_JSON, encoding='utf-8')) if os.path.exists(OUT_JSON) else [])
     t = TODAY.isoformat()
     hard = sorted([x for x in items if x.get('when_iso') and t <= x['when_iso'] and
                    (date.fromisoformat(x['when_iso']) - TODAY).days <= days], key=lambda x: x['when_iso'])

@@ -214,6 +214,35 @@ def pipeline():
     return rows, fresh
 
 
+def guide(pipe, shots):
+    """実測ガイド(data/制作ガイド.json): 制作台帳と撮影リストの未完了分を「何のために作るか」で5つに分ける。
+    台帳側に lane(A〜E)を書けばそれを優先。無ければ題のキーワードで決める(E→C→A→B→Dの順に当てる)"""
+    g = jl('制作ガイド.json', {})
+    lanes = g.get('lanes', [])
+    order = ['E', 'C', 'A', 'B', 'D']
+    def lane(e, text):
+        if e.get('lane'):
+            return e['lane']
+        for k in order:
+            L = next((x for x in lanes if x['key'] == k), None)
+            if L and re.search(L['kw'], text):
+                return k
+        return 'D'
+    items = []
+    for e in pipe:
+        if e['stage'] in ('投稿済', '予約済', '予約済み'):
+            continue
+        items.append(dict(lane=lane(e, e['title']), name=e['title'], st=e['stage'], src='制作', left=None))
+    for e in shots:
+        if e.get('st') in ('投稿済', '作らない'):
+            continue
+        items.append(dict(lane=lane(e, e.get('name', '')), name=e.get('name', ''), st=e.get('st', ''), src='撮影', left=e.get('left') if (e.get('left') or -1) >= 0 else None))
+    rank = ['レビュー待ち', '予約待ち', '作成可能', '制作中', '撮影済', '撮影待ち', '撮影予定', '未撮影', '素材待ち']
+    items.sort(key=lambda r: (rank.index(r['st']) if r['st'] in rank else 50, r['left'] if r['left'] is not None else 999))
+    return dict(measured=g.get('measured', ''), rules=g.get('rules', []),
+                lanes=[dict({k: v for k, v in L.items() if k != 'kw'}, items=[i for i in items if i['lane'] == L['key']]) for L in lanes])
+
+
 def schedule():
     rows = [e for e in POSTS if e['publish_at'] >= NOW.strftime('%Y-%m-%d %H:%M')]
     rows.sort(key=lambda e: e['publish_at'])
@@ -228,6 +257,7 @@ def main():
     # 撮影リスト(data/撮影リスト.json)。ユーザーが「撮りに行く」と決めたもの。撮るもの・現地で聞くことを手で書く(2026-11-22)
     data['shotlist'] = [dict(e, left=(iso(e['limit']) - TODAY).days if iso(e.get('limit', '')) else None)
                         for e in jl('撮影リスト.json', [])]
+    data['guide'] = guide(data['pipeline'], data['shotlist'])
     tpl = open(os.path.join(HERE, 'board_template.html'), encoding='utf-8').read()
     page = tpl.replace('/*__DATA__*/null', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

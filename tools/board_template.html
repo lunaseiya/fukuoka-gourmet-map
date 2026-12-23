@@ -70,13 +70,18 @@ html{scroll-behavior:smooth}
     <div class="built" id="built"></div>
   </header>
   <nav aria-label="セクション">
-    <a href="#now">ひと目で</a><a href="#can">作れる動画</a><a href="#shotlist">撮影リスト</a><a href="#urgent">急ぎ</a><a href="#work">制作</a><a href="#closing">見納め</a><a href="#opening">開店予定</a><a href="#flash">速報</a><a href="#patrol">工事の定点</a><a href="#kako">過去今未来</a><a href="#mada">まだ決まってない話</a><a href="#hotel">ホテル</a><a href="#schedule">投稿予定</a>
+    <a href="#now">ひと目で</a><a href="#guide">どれを作るか</a><a href="#can">作れる動画</a><a href="#shotlist">撮影リスト</a><a href="#urgent">急ぎ</a><a href="#work">制作</a><a href="#closing">見納め</a><a href="#opening">開店予定</a><a href="#flash">速報</a><a href="#patrol">工事の定点</a><a href="#kako">過去今未来</a><a href="#mada">まだ決まってない話</a><a href="#hotel">ホテル</a><a href="#schedule">投稿予定</a>
   </nav>
   <div class="tools"><label><input type="checkbox" id="hideDone"> 投稿済みを隠す</label></div>
 
   <section id="now"><h2>ひと目で</h2>
     <p class="lead">上から「いま作れる」「撮れば作れる」「条件が来たら作れる」「ついでに撮りためる」。くわしくは下の各欄に。</p>
     <div class="glance" id="l-now"></div></section>
+
+  <section id="guide"><h2>どれを作るか(実測ガイド)</h2>
+    <p class="lead" id="g-lead"></p>
+    <div class="glance" id="l-guide"></div>
+    <details><summary>判定の決まり(実測から)</summary><ul class="sl" id="g-rules"></ul></details></section>
 
   <section id="can"><h2>今ある素材で作れる動画 <span class="n" id="n-can"></span></h2>
     <p class="lead">撮影済みの素材から、こういう動画が作れます。「◯◯作って」と言ってもらえれば始めます。</p>
@@ -215,6 +220,12 @@ function render(){
       <div class="name">${esc(r.name)}</div>
       <div class="meta">${esc(r.pitch)}</div></div>`).join('') || '<p class="empty">ホテルの登録はありません。</p>';
   $('n-hotel').textContent = `${(D.hotels||[]).length}軒`;
+  const G = D.guide || {lanes:[]};
+  $('g-lead').textContent = '目的ごとに5つに分けています。上ほどInstagramのフォロワーが増える題材。' + (G.measured||'');
+  $('g-rules').innerHTML = (G.rules||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  $('l-guide').innerHTML = G.lanes.map(L => `<div class="box"><h3>${esc(L.key)} ${esc(L.name)} <small>${L.items.length}件</small></h3>
+      <div class="meta"><b>見込み</b> ${esc(L.expect)}</div><div class="meta"><b>根拠</b> ${esc(L.basis)}</div><div class="meta"><b>ねらい</b> ${esc(L.goal)}</div>
+      <ol>${L.items.map(i=>`<li><b>${esc(i.name)}</b><span>${esc(i.st)}${i.left!=null?' ・ あと'+i.left+'日':''}</span></li>`).join('') || '<li><span>いまはありません</span></li>'}</ol></div>`).join('');
   const W = D.pipeline || [];
   const cnt = s => W.filter(r => r.stage === s).length;
   $('n-work').textContent = `レビュー待ち${cnt('レビュー待ち')}・予約待ち${cnt('予約待ち')}・作成可能${cnt('作成可能')}`;

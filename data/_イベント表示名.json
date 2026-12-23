@@ -540,7 +540,8 @@
   "name": "ちいかわ ビニペタ工作"
  },
  "https://mitsui-shopping-park.com/lalaport/fukuoka/event/3664401.html": {
-  "name": "ドラえもん CHRISTMAS FOR YOU"
+  "name": "ドラえもん CHRISTMAS FOR YOU",
+  "venue": "ららぽーと福岡"
  },
  "https://chikushino.aeonmall.jp/event/7aeb34a0-619a-441e-92bd-aca4797e1618": {
   "name": "パンどろぼう 撮影会"
@@ -606,7 +607,8 @@
   "name": "リアルおままごと petit"
  },
  "https://yokanavi.com/events/274573": {
-  "name": "うみなかキャンドルナイト2026"
+  "name": "うみなかキャンドルナイト",
+  "venue": "海の中道海浜公園"
  },
  "https://welcome-kurume.com/events/detail/0e747bd1-cc93-4c9d-a3fe-04bf7e519fe6": {
   "name": "くるめ光の祭典 ほとめきファンタジー"
@@ -664,5 +666,49 @@
  },
  "https://iko-yo.net/events/594935": {
   "name": "旅する光の切り絵展"
+ },
+ "https://yokanavi.com/events/274566": {
+  "name": "ピングー展(福岡市科学館)",
+  "venue": "福岡市科学館"
+ },
+ "https://www.crossroadfukuoka.jp/event/17386": {
+  "name": "チームラボ 福岡城跡 光の祭",
+  "venue": "舞鶴公園 福岡城跡"
+ },
+ "https://yokanavi.com/events/274567": {
+  "name": "もふもふ ふれあいワールド",
+  "venue": "BOSS E・ZO FUKUOKA 6階"
+ },
+ "https://lunaseiya.github.io/fukuoka-gourmet-map/#spot=ev-7-canalcityh": {
+  "name": "ポムポムプリン 30th XMAS",
+  "venue": "キャナルシティ博多"
+ },
+ "https://www.crossroadfukuoka.jp/event/13738": {
+  "name": "クリスマスアドベント(クリスマスマーケット)",
+  "venue": "JR博多駅前広場・福岡市役所前"
+ },
+ "https://www.city.fukuoka.lg.jp/fukushi/zaitakushien/health/parasportsfesta2026_1.html": {
+  "name": "クリスマス パラスポーツチャレンジ",
+  "venue": "福岡市立障がい者スポーツセンター"
+ },
+ "https://nogata.aeonmall.jp/event/606d7816-f177-4d06-adda-622b8e8dd920": {
+  "name": "薬屋のひとりごと 猫猫・壬氏 撮影会",
+  "venue": "イオンモール直方"
+ },
+ "https://fukuoka.aeonmall.jp/event/fa273f9f-82c2-480a-b4c3-5ba92e6c86ff": {
+  "name": "巨大恐竜がやってくる!(工作2種)",
+  "venue": "イオンモール福岡"
+ },
+ "https://tenpo.aeon-kyushu.info/detail/ogori/event-news/1904241/": {
+  "name": "おんぷらんと こびとのサーカス",
+  "venue": "イオン小郡ショッピングセンター"
+ },
+ "https://omuta.aeonmall.jp/event/6abbcbb4-f787-45ce-8933-acb460a398eb": {
+  "name": "ちいかわ むちゃフォトパーティ",
+  "venue": "イオンモール大牟田"
+ },
+ "https://e-zofukuoka.com/news/event/2026102238054/": {
+  "name": "ダイナソーミッション!",
+  "venue": "BOSS E・ZO FUKUOKA 4階"
  }
 }

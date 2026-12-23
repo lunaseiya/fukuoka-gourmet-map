@@ -842,7 +842,9 @@ def card(ev, idx, extra=None, days=None, cur=None):
                '%d/%d(%s)〜%d/%d(%s)' % (a.month, a.day, wk[a.weekday()],
                                          b.month, b.day, wk[b.weekday()]))
         # 「すぐ行ける版」は**残り日数**が行く理由になる。終了が2週間以内のものだけ足す
-        left = (b - date.today()).days
+        # 投稿日が今日と違うときは環境変数 EVENT_TODAY=YYYY-MM-DD で基準日を渡す(2026-12-23)
+        _t = os.environ.get('EVENT_TODAY')
+        left = (b - (date.fromisoformat(_t) if _t else date.today())).days
         if 0 <= left <= 14:
             txt += '  あと%d日' % (left + 1)
         rows.append(('日程', txt))

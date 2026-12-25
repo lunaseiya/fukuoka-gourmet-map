@@ -164342,5 +164342,35 @@
   "untilLabel": "12月27日",
   "official": "https://fukuoka.aeonmall.jp/event/fa273f9f-82c2-480a-b4c3-5ba92e6c86ff",
   "added": "2026-12-23"
+ },
+ {
+  "id": "tetsujin-susaki",
+  "name": "中国料理 鉄人",
+  "area": "中洲川端・須崎",
+  "city": "福岡市博多区",
+  "pref": "福岡県",
+  "genre": "中華料理",
+  "category": "gourmet",
+  "lat": 33.596315,
+  "lng": 130.40235,
+  "visited": null,
+  "with": "family",
+  "kids": null,
+  "verdict": "須崎町の町中華。食べログでは焼き飯(チャーハン)・担々麺・唐揚げラーメンセットが評判。住所 博多区須崎町9-20(中洲川端駅から約400m)。昼11:30〜14:00/夜17:30〜21:00(土は20:00まで)・日曜休み(要確認)。24席・カウンターとテーブルと小上がり(食べログ記載)。⚠子連れ向きかは未確認。現金のみとの口コミあり。",
+  "video": {
+   "youtube": null,
+   "tiktok": null,
+   "instagram": null
+  },
+  "thumb": null,
+  "wish": true,
+  "tabelog": "https://tabelog.com/fukuoka/A4001/A400102/40003369/",
+  "points": [
+   "⚠ 子連れ向きかは未確認(行って確かめる)",
+   "小上がりの席あり(食べログ記載)",
+   "⚠ 専用駐車場は未確認"
+  ],
+  "memo": "須崎町の町中華。焼き飯が評判(食べログ)。子連れ向きかはまだ分かっていない。",
+  "added": "2026-12-25"
  }
 ]

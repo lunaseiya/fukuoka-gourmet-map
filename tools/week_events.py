@@ -23,6 +23,7 @@
             福岡伊都/大野城/乙金/小郡/福津/直方)。AEONモール6館とは**別系列**で、
             ここが抜けていて「キッズボート」を取りこぼしていた
   boatrace… ボートレース福岡 公式イベント一覧            【2026-10-14追加】
+  aburayama… ABURAYAMA FUKUOKA(油山)公式イベント一覧   【2026-12-25追加】
             /modules/news/?page=index_event。キッズ向けの企画(海辺のカーニバル等)が
             月に数本。会期は個別ページの「日程：」行で決める(一覧のタイトルでは読み切れない)
   manual… data/_手動イベント.json                      【2026-09-17追加】
@@ -1574,6 +1575,53 @@ def from_ogori():
     return rows
 
 
+# ---- ABURAYAMA FUKUOKA(福岡市南区・油山)【2026-12-25追加】 ----
+#  公式の「イベント一覧」(/event_info/)は月ごとの表(日程|イベント|参加対象)。年は書いていないので今日に近い年を当てる。
+#  ⚠「通年」のダイナソーアドベンチャーツアーは常設の有料アトラクションなので拾わない(マップのスポット側に書く)。
+#  ⚠休園日・【終了】・営業案内の行は落とす。臨時休園は表に出ないので、採用前に公式のNEWSを見る。
+ABU = 'https://www.aburayama-fukuoka.com/event_info/'
+
+
+def from_aburayama():
+    rows = []
+    try:
+        h = M.fetch(ABU)
+    except Exception as ex:
+        print('  ! ABURAYAMA %s' % type(ex).__name__, file=sys.stderr)
+        return rows
+    today = date.today(); seen = set()
+    for tr in re.findall(r'<tr>([\s\S]*?)</tr>', h):
+        td = re.findall(r'<td[^>]*>([\s\S]*?)</td>', tr)
+        if len(td) < 2:
+            continue
+        raw = unicodedata.normalize('NFKC', n(re.sub(r'<[^>]+>', ' ', td[0])))
+        ti = n(re.sub(r'<[^>]+>', ' ', td[1]))
+        u = re.search(r'href="([^"]+)"', td[1])
+        if not ti or not u or re.search(r'休園日|【終了】|営業について|通年', raw + ti):
+            continue
+        m = re.match(r'\s*(\d{1,2})/(\d{1,2})', raw)
+        if not m:
+            continue
+        mo = int(m.group(1)); ds = [int(m.group(2))] + [int(x) for x in re.findall(r'[・･,、]\s*(\d{1,2})\s*\(', raw)]
+        yr = today.year + (1 if mo < today.month - 6 else -1 if mo > today.month + 6 else 0)
+        try:
+            days = [date(yr, mo, d) for d in ds]
+        except ValueError:
+            continue
+        key = (ti, days[0])
+        if key in seen:
+            continue
+        seen.add(key)
+        who = n(re.sub(r'<[^>]+>', ' ', td[2])) if len(td) > 2 else ''
+        rows.append({'src': 'ABURAYAMA FUKUOKA', 'title': ti + '(ABURAYAMA FUKUOKA)', 'city': '福岡市南区',
+                     'venue': 'ABURAYAMA FUKUOKA', 'place': '', 'url': u.group(1), 'span': (days[0], days[-1]),
+                     'days_list': days if len(days) > 1 else None, 'raw': raw, 'free': False,
+                     'lead': ('対象: ' + who + '。事前申込制(多いときは抽選)') if who else '事前申込制(多いときは抽選)', 'poster': None})
+    print('  ABURAYAMA FUKUOKA %d件' % len(rows), file=sys.stderr)
+    return rows
+
+
+
 MOJ = 'https://www.mojiko.info/event/index.html'
 
 
@@ -2368,7 +2416,7 @@ def main():
     ap.add_argument('--n', type=int, default=12)
     ap.add_argument('--src', default='mall,lala,canal,icp,ie,kgk,map,ikoyo,pref,'
                                      'daimaru,hankyu,mitsukoshi,loft,ogori,mojiko,yokanavi,kurume,torius,hkc,aeonkyushu,'
-                                     'across,branch,konoha,ezo,yume,fcity,boatrace,manual')
+                                     'across,branch,konoha,ezo,yume,fcity,boatrace,aburayama,manual')
     ap.add_argument('--detail', action='store_true', help='採用分の個別ページも開く(商業施設のみ)')
     ap.add_argument('--all', action='store_true')
     a = ap.parse_args()
@@ -2418,6 +2466,8 @@ def main():
                   # 【2026-10-14追加】ボートレース福岡(那の津)。公式のイベント一覧から。
                   # 海辺のカーニバル(10/17・18)がどの源にも無かったので足した
                   ('boatrace', from_boatrace),
+                  # 【2026-12-25追加】ABURAYAMA FUKUOKA(油山)の公式イベント一覧
+                  ('aburayama', from_aburayama),
                   # 公式にイベント一覧が無い主催のぶん(現地チラシから手で書く)
                   ('manual', from_manual)):
         if s in srcs:
